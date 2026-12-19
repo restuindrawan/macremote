@@ -1,0 +1,975 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0554A80D486B67B496896E39 /* LaunchAtLoginService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0172B3B2445E2544654A5D9 /* LaunchAtLoginService.swift */; };
+		058A3536ED464A4950A77BAB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93AA2C5F88081D9C36849281 /* SettingsView.swift */; };
+		0D28FA9BE1E745ED8C2A999E /* MacRemoteCore in Frameworks */ = {isa = PBXBuildFile; productRef = 973F0AE35ABB5669C1134D5A /* MacRemoteCore */; };
+		0DA69FB58E38536C8F6108F4 /* NetworkAddresses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18B00E5348589EDA8689A165 /* NetworkAddresses.swift */; };
+		0F5B134038AE554EBD095B4C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90B33B4CF64EAD9D559B7BBB /* RootView.swift */; };
+		106787E508C4CD9E68600C40 /* InputController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A121EF73CED34844397F227E /* InputController.swift */; };
+		19B15EDC5B293CAB8EF7D435 /* Companion.swift in Sources */ = {isa = PBXBuildFile; fileRef = D85974EB78ACE880FB10D6FD /* Companion.swift */; };
+		1B2B162B797D87D0902C1D1F /* LivePairingSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 819853E2921ECA5D4E85A45D /* LivePairingSmokeTests.swift */; };
+		208B8E052A669ADE204F194F /* VolumeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86B378F737C9D0018AED1624 /* VolumeController.swift */; };
+		23AAD85E2D0E9643B6540E11 /* KeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B24027B504DA1F82AAA5E1D /* KeyboardView.swift */; };
+		2813FB7220D6DEC947B229C5 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66B3B7A6AE607E13130B08A7 /* Haptics.swift */; };
+		285141438A38498ADB62685E /* PairedDeviceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDCC54A0E6B66F99FD23B94A /* PairedDeviceStore.swift */; };
+		2A76AD1C9F0D8A816C05760D /* MacRemoteProtocol in Frameworks */ = {isa = PBXBuildFile; productRef = 6777BEBADBB405C9F7C0AC88 /* MacRemoteProtocol */; };
+		327F160446CE21607F5CBA44 /* MacRemoteProtocol in Frameworks */ = {isa = PBXBuildFile; productRef = 1293CC0F86A913FA36748434 /* MacRemoteProtocol */; };
+		3A9B5A77BB5F958C3DB73A06 /* AppCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90721142C8CAAA57E96F0D47 /* AppCatalog.swift */; };
+		4543DC45179E43302C46D482 /* DiscoveryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D00DF0891CE2D6987858AE1 /* DiscoveryService.swift */; };
+		4D40917219DE4213CB6A654D /* PermissionsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 684417A380E9FB581980BC42 /* PermissionsService.swift */; };
+		5194418C473F938813985A6C /* PairingApprovalPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BD66BDC3D3BF6CF22F87E68 /* PairingApprovalPanel.swift */; };
+		56F9374A6759C51490634EAB /* CommandRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 822A2128D3844D5B8C460A4B /* CommandRouter.swift */; };
+		613A8302E0FB770C378365F8 /* RemoteBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = B99EE1B8DFA0ABA58CE3361B /* RemoteBackground.swift */; };
+		64BF4BF14917A7B59A0F3EDD /* NowPlayingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CB41716612BCDE09BA871B1 /* NowPlayingService.swift */; };
+		6C151E810F92FBDE20A5C8D2 /* MacRemoteCompanionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43189EFBF23DFEE5B945311 /* MacRemoteCompanionApp.swift */; };
+		72B1898272A9D9E4C7A8736D /* LiveKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48DB6A1558BBE46503FC5421 /* LiveKeyboard.swift */; };
+		7509950AE6E0DDF922D0E2F6 /* AppleScriptRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16C92EE7111944F4F5C09CDE /* AppleScriptRunner.swift */; };
+		79F13512B68BE72963968515 /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8F12C3AABBF552E414828B9 /* Controls.swift */; };
+		83F0B4923D02425C590D0F4F /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC211ACED67B6C5DBC6B9B7 /* AppSettings.swift */; };
+		8655A3F1038BCE0B642240FC /* ClientSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 990914D416511490271C3D44 /* ClientSession.swift */; };
+		8AFA280232AC7679283E1ADA /* ConnectionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16030720DDC2330EF23E2751 /* ConnectionStatus.swift */; };
+		8DA76520C9C3F9D641769D64 /* CompanionServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23582376F8240F7451E4B818 /* CompanionServer.swift */; };
+		95A8609FEE90554DB2AA74C7 /* MacRemoteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCBA75A4D2B5DEB7C3B03693 /* MacRemoteApp.swift */; };
+		BAD4BCB36E3D34419440438C /* TrackpadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87C7D7572C36C0AA31B54A7 /* TrackpadView.swift */; };
+		C030C9567AC4F2C55627D541 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 534F8E7ABF96EFDBD695D961 /* Assets.xcassets */; };
+		C0B65B1C99857D13D72398B9 /* MediaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 565696F3C2398A43B10913D6 /* MediaView.swift */; };
+		D728E34D197F3001784E1048 /* MenuBarContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD232245CC7209F763033814 /* MenuBarContentView.swift */; };
+		DCADD3BDFE98CD4F38906E03 /* PairingCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B77AB0974E7407EADD6C9EC /* PairingCoordinator.swift */; };
+		DDACD34D98FB154BBC3E1C0F /* RemoteSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09526F303F0A7CB5C2B10D51 /* RemoteSession.swift */; };
+		E1CAF38A25C2E5432B4C4E81 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B0FCADFB630FB480DEB7BF47 /* Assets.xcassets */; };
+		E811D63425F5CE75B1BA1C28 /* NavigateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACD52AAB5C8AF8DA66E2E545 /* NavigateView.swift */; };
+		E8E87B8E8C001FEF984F4FB1 /* MediaAdapters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48420DF6486AC170AEA70947 /* MediaAdapters.swift */; };
+		E9540ACDA64102E9C1B91F6C /* PairedMacStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A760E70B1664F752DECBBD48 /* PairedMacStore.swift */; };
+		EEE89343255ABF0A2EF9F69B /* TrackpadSurfaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7EA80B7E4AD12A0290F4B13 /* TrackpadSurfaceView.swift */; };
+		F5C1553D77FF1B7C5084F252 /* MenuSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8083337B1094D67C220A39CC /* MenuSnapshot.swift */; };
+		F7F46097417E14D8D00E15CB /* SystemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D343312C0400DC4E9736D0BB /* SystemController.swift */; };
+		FB20D9C0F9A795068A8CCE4D /* MacRemoteCore in Frameworks */ = {isa = PBXBuildFile; productRef = 48F94B9BDC330AEAF285D5DE /* MacRemoteCore */; };
+		FE6253426571C26EC76183AB /* DevicesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE4E11AD22A36D6C9B0216B1 /* DevicesView.swift */; };
+		FF5429523B80BB1B5173347A /* StatusProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4CE298B9861847AF90BD9E6 /* StatusProvider.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3EFA4CAB1E4C464B2DF5A8CF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 45DBA50D26D3CCD5C2210937 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2EABD9CD80E34DA4289431DB;
+			remoteInfo = MacRemote;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		09526F303F0A7CB5C2B10D51 /* RemoteSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteSession.swift; sourceTree = "<group>"; };
+		127B55D1FDE02A777802AC55 /* MacRemote.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MacRemote.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		16030720DDC2330EF23E2751 /* ConnectionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionStatus.swift; sourceTree = "<group>"; };
+		16C92EE7111944F4F5C09CDE /* AppleScriptRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleScriptRunner.swift; sourceTree = "<group>"; };
+		18B00E5348589EDA8689A165 /* NetworkAddresses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkAddresses.swift; sourceTree = "<group>"; };
+		23582376F8240F7451E4B818 /* CompanionServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionServer.swift; sourceTree = "<group>"; };
+		3FD2D8F7013C2E4636E19413 /* MacRemoteCompanion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacRemoteCompanion.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		48420DF6486AC170AEA70947 /* MediaAdapters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaAdapters.swift; sourceTree = "<group>"; };
+		48DB6A1558BBE46503FC5421 /* LiveKeyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveKeyboard.swift; sourceTree = "<group>"; };
+		4BD66BDC3D3BF6CF22F87E68 /* PairingApprovalPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingApprovalPanel.swift; sourceTree = "<group>"; };
+		534F8E7ABF96EFDBD695D961 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		565696F3C2398A43B10913D6 /* MediaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaView.swift; sourceTree = "<group>"; };
+		66B3B7A6AE607E13130B08A7 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		684417A380E9FB581980BC42 /* PermissionsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsService.swift; sourceTree = "<group>"; };
+		6B77AB0974E7407EADD6C9EC /* PairingCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingCoordinator.swift; sourceTree = "<group>"; };
+		6D8E7B3820B7D6B5F945B689 /* MacRemoteProtocol */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MacRemoteProtocol; path = packages/MacRemoteProtocol; sourceTree = SOURCE_ROOT; };
+		7D00DF0891CE2D6987858AE1 /* DiscoveryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoveryService.swift; sourceTree = "<group>"; };
+		8083337B1094D67C220A39CC /* MenuSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuSnapshot.swift; sourceTree = "<group>"; };
+		819853E2921ECA5D4E85A45D /* LivePairingSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LivePairingSmokeTests.swift; sourceTree = "<group>"; };
+		822A2128D3844D5B8C460A4B /* CommandRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandRouter.swift; sourceTree = "<group>"; };
+		86B378F737C9D0018AED1624 /* VolumeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeController.swift; sourceTree = "<group>"; };
+		8FC211ACED67B6C5DBC6B9B7 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		90721142C8CAAA57E96F0D47 /* AppCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCatalog.swift; sourceTree = "<group>"; };
+		90B33B4CF64EAD9D559B7BBB /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		93AA2C5F88081D9C36849281 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		97705E08770E79C432F25A55 /* MacRemoteCompanion.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MacRemoteCompanion.entitlements; sourceTree = "<group>"; };
+		990914D416511490271C3D44 /* ClientSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientSession.swift; sourceTree = "<group>"; };
+		9B24027B504DA1F82AAA5E1D /* KeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardView.swift; sourceTree = "<group>"; };
+		9CB41716612BCDE09BA871B1 /* NowPlayingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingService.swift; sourceTree = "<group>"; };
+		A121EF73CED34844397F227E /* InputController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputController.swift; sourceTree = "<group>"; };
+		A760E70B1664F752DECBBD48 /* PairedMacStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairedMacStore.swift; sourceTree = "<group>"; };
+		ACD52AAB5C8AF8DA66E2E545 /* NavigateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigateView.swift; sourceTree = "<group>"; };
+		B0FCADFB630FB480DEB7BF47 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B43189EFBF23DFEE5B945311 /* MacRemoteCompanionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacRemoteCompanionApp.swift; sourceTree = "<group>"; };
+		B468BB3C02298AB48655882C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B4CE298B9861847AF90BD9E6 /* StatusProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusProvider.swift; sourceTree = "<group>"; };
+		B99EE1B8DFA0ABA58CE3361B /* RemoteBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteBackground.swift; sourceTree = "<group>"; };
+		BD232245CC7209F763033814 /* MenuBarContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarContentView.swift; sourceTree = "<group>"; };
+		BE4E11AD22A36D6C9B0216B1 /* DevicesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevicesView.swift; sourceTree = "<group>"; };
+		C7EA80B7E4AD12A0290F4B13 /* TrackpadSurfaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackpadSurfaceView.swift; sourceTree = "<group>"; };
+		CDCC54A0E6B66F99FD23B94A /* PairedDeviceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairedDeviceStore.swift; sourceTree = "<group>"; };
+		D343312C0400DC4E9736D0BB /* SystemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemController.swift; sourceTree = "<group>"; };
+		D85974EB78ACE880FB10D6FD /* Companion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Companion.swift; sourceTree = "<group>"; };
+		D87C7D7572C36C0AA31B54A7 /* TrackpadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackpadView.swift; sourceTree = "<group>"; };
+		D8F12C3AABBF552E414828B9 /* Controls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controls.swift; sourceTree = "<group>"; };
+		E0172B3B2445E2544654A5D9 /* LaunchAtLoginService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginService.swift; sourceTree = "<group>"; };
+		E4A66298070A15674820C388 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		EC1F853A8C502AE591F9D5A0 /* MacRemoteUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MacRemoteUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FCBA75A4D2B5DEB7C3B03693 /* MacRemoteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacRemoteApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		51B0211EE673A2025BD411EE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2A76AD1C9F0D8A816C05760D /* MacRemoteProtocol in Frameworks */,
+				0D28FA9BE1E745ED8C2A999E /* MacRemoteCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A3C881D175E2B21D1415E845 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				327F160446CE21607F5CBA44 /* MacRemoteProtocol in Frameworks */,
+				FB20D9C0F9A795068A8CCE4D /* MacRemoteCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		024936F6B135BF8AAE797BE1 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				D85974EB78ACE880FB10D6FD /* Companion.swift */,
+				B43189EFBF23DFEE5B945311 /* MacRemoteCompanionApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		05DC09E65854A1F66F78B1C4 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				7D00DF0891CE2D6987858AE1 /* DiscoveryService.swift */,
+				09526F303F0A7CB5C2B10D51 /* RemoteSession.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		0C12074CF468680A8C43FE6A /* apps */ = {
+			isa = PBXGroup;
+			children = (
+				3F3A98D1F18CCDBEDF754157 /* MacRemote-iOS */,
+				8DC7CC75B09B8219BE13DA2E /* MacRemote-macOS */,
+			);
+			path = apps;
+			sourceTree = "<group>";
+		};
+		1C6B08A11D07FEA8C0CD3E51 /* Keyboard */ = {
+			isa = PBXGroup;
+			children = (
+				9B24027B504DA1F82AAA5E1D /* KeyboardView.swift */,
+				48DB6A1558BBE46503FC5421 /* LiveKeyboard.swift */,
+			);
+			path = Keyboard;
+			sourceTree = "<group>";
+		};
+		1EEC0607A7EAC887964AE6E5 /* Media */ = {
+			isa = PBXGroup;
+			children = (
+				565696F3C2398A43B10913D6 /* MediaView.swift */,
+			);
+			path = Media;
+			sourceTree = "<group>";
+		};
+		21163FDB98CCC58A7ED8E89F /* tests */ = {
+			isa = PBXGroup;
+			children = (
+				6437106FAF226D62BAC1B4FC /* MacRemoteUITests */,
+			);
+			path = tests;
+			sourceTree = "<group>";
+		};
+		2B1D2CAE751A8C9B467F1638 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				93AA2C5F88081D9C36849281 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		3F3A98D1F18CCDBEDF754157 /* MacRemote-iOS */ = {
+			isa = PBXGroup;
+			children = (
+				E4253A763706BA9E0B7B127D /* App */,
+				FFA2185B39EF9E2E23CA8668 /* DesignSystem */,
+				CD2D0EB752EBE0BA148071F4 /* Features */,
+				05DC09E65854A1F66F78B1C4 /* Networking */,
+				C4F85577C5A07F70EFE857A4 /* Resources */,
+				D8A5C18310667EF0299F804A /* Storage */,
+			);
+			path = "MacRemote-iOS";
+			sourceTree = "<group>";
+		};
+		4949E657F244B2F57C1C82F5 /* Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				822A2128D3844D5B8C460A4B /* CommandRouter.swift */,
+				B4CE298B9861847AF90BD9E6 /* StatusProvider.swift */,
+				F8B32973FCB4C2F3BC4B7D92 /* Input */,
+				D052E4C0037A796E416036D2 /* System */,
+				B4F5F5255E3B98D790DBD376 /* Volume */,
+			);
+			path = Controllers;
+			sourceTree = "<group>";
+		};
+		6437106FAF226D62BAC1B4FC /* MacRemoteUITests */ = {
+			isa = PBXGroup;
+			children = (
+				819853E2921ECA5D4E85A45D /* LivePairingSmokeTests.swift */,
+			);
+			path = MacRemoteUITests;
+			sourceTree = "<group>";
+		};
+		6A98CDF38F282B67D544BE72 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				990914D416511490271C3D44 /* ClientSession.swift */,
+				23582376F8240F7451E4B818 /* CompanionServer.swift */,
+				18B00E5348589EDA8689A165 /* NetworkAddresses.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		6C04B8FE088CA235E63AE1CE /* Integrations */ = {
+			isa = PBXGroup;
+			children = (
+				90721142C8CAAA57E96F0D47 /* AppCatalog.swift */,
+				16C92EE7111944F4F5C09CDE /* AppleScriptRunner.swift */,
+				48420DF6486AC170AEA70947 /* MediaAdapters.swift */,
+				9CB41716612BCDE09BA871B1 /* NowPlayingService.swift */,
+			);
+			path = Integrations;
+			sourceTree = "<group>";
+		};
+		7B1C6EA9612FAA35137899B2 /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				ACD52AAB5C8AF8DA66E2E545 /* NavigateView.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		7E294F761E411BFC838C8A96 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				6A98CDF38F282B67D544BE72 /* Networking */,
+				BCEC46A25DE86C056F13CA79 /* Pairing */,
+				EE5D627C3394F55A40D2C696 /* Permissions */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		8DC7CC75B09B8219BE13DA2E /* MacRemote-macOS */ = {
+			isa = PBXGroup;
+			children = (
+				024936F6B135BF8AAE797BE1 /* App */,
+				4949E657F244B2F57C1C82F5 /* Controllers */,
+				6C04B8FE088CA235E63AE1CE /* Integrations */,
+				E6BD89913261401CDC406898 /* MenuBar */,
+				8EF0986D0C06E78375E8A71B /* Resources */,
+				7E294F761E411BFC838C8A96 /* Services */,
+			);
+			path = "MacRemote-macOS";
+			sourceTree = "<group>";
+		};
+		8EF0986D0C06E78375E8A71B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B0FCADFB630FB480DEB7BF47 /* Assets.xcassets */,
+				B468BB3C02298AB48655882C /* Info.plist */,
+				97705E08770E79C432F25A55 /* MacRemoteCompanion.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A1539BBB6DF34C27D7C12054 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				127B55D1FDE02A777802AC55 /* MacRemote.app */,
+				3FD2D8F7013C2E4636E19413 /* MacRemoteCompanion.app */,
+				EC1F853A8C502AE591F9D5A0 /* MacRemoteUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A30BB23B997A38F8492F567A /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				6D8E7B3820B7D6B5F945B689 /* MacRemoteProtocol */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		B4F5F5255E3B98D790DBD376 /* Volume */ = {
+			isa = PBXGroup;
+			children = (
+				86B378F737C9D0018AED1624 /* VolumeController.swift */,
+			);
+			path = Volume;
+			sourceTree = "<group>";
+		};
+		BCEC46A25DE86C056F13CA79 /* Pairing */ = {
+			isa = PBXGroup;
+			children = (
+				CDCC54A0E6B66F99FD23B94A /* PairedDeviceStore.swift */,
+				6B77AB0974E7407EADD6C9EC /* PairingCoordinator.swift */,
+			);
+			path = Pairing;
+			sourceTree = "<group>";
+		};
+		BCF494EC66499589E27E3A37 /* Trackpad */ = {
+			isa = PBXGroup;
+			children = (
+				C7EA80B7E4AD12A0290F4B13 /* TrackpadSurfaceView.swift */,
+				D87C7D7572C36C0AA31B54A7 /* TrackpadView.swift */,
+			);
+			path = Trackpad;
+			sourceTree = "<group>";
+		};
+		C4F85577C5A07F70EFE857A4 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				534F8E7ABF96EFDBD695D961 /* Assets.xcassets */,
+				E4A66298070A15674820C388 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		CD2D0EB752EBE0BA148071F4 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				D56D6B603E408F9FC4D5774F /* DeviceDiscovery */,
+				1C6B08A11D07FEA8C0CD3E51 /* Keyboard */,
+				1EEC0607A7EAC887964AE6E5 /* Media */,
+				7B1C6EA9612FAA35137899B2 /* Navigation */,
+				2B1D2CAE751A8C9B467F1638 /* Settings */,
+				BCF494EC66499589E27E3A37 /* Trackpad */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		D052E4C0037A796E416036D2 /* System */ = {
+			isa = PBXGroup;
+			children = (
+				D343312C0400DC4E9736D0BB /* SystemController.swift */,
+			);
+			path = System;
+			sourceTree = "<group>";
+		};
+		D56D6B603E408F9FC4D5774F /* DeviceDiscovery */ = {
+			isa = PBXGroup;
+			children = (
+				BE4E11AD22A36D6C9B0216B1 /* DevicesView.swift */,
+			);
+			path = DeviceDiscovery;
+			sourceTree = "<group>";
+		};
+		D8A5C18310667EF0299F804A /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				8FC211ACED67B6C5DBC6B9B7 /* AppSettings.swift */,
+				A760E70B1664F752DECBBD48 /* PairedMacStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		D8F62F5EA6397CE76A4B6B24 = {
+			isa = PBXGroup;
+			children = (
+				0C12074CF468680A8C43FE6A /* apps */,
+				A30BB23B997A38F8492F567A /* Packages */,
+				21163FDB98CCC58A7ED8E89F /* tests */,
+				A1539BBB6DF34C27D7C12054 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E4253A763706BA9E0B7B127D /* App */ = {
+			isa = PBXGroup;
+			children = (
+				FCBA75A4D2B5DEB7C3B03693 /* MacRemoteApp.swift */,
+				90B33B4CF64EAD9D559B7BBB /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E6BD89913261401CDC406898 /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				BD232245CC7209F763033814 /* MenuBarContentView.swift */,
+				8083337B1094D67C220A39CC /* MenuSnapshot.swift */,
+				4BD66BDC3D3BF6CF22F87E68 /* PairingApprovalPanel.swift */,
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		EE5D627C3394F55A40D2C696 /* Permissions */ = {
+			isa = PBXGroup;
+			children = (
+				E0172B3B2445E2544654A5D9 /* LaunchAtLoginService.swift */,
+				684417A380E9FB581980BC42 /* PermissionsService.swift */,
+			);
+			path = Permissions;
+			sourceTree = "<group>";
+		};
+		F8B32973FCB4C2F3BC4B7D92 /* Input */ = {
+			isa = PBXGroup;
+			children = (
+				A121EF73CED34844397F227E /* InputController.swift */,
+			);
+			path = Input;
+			sourceTree = "<group>";
+		};
+		FFA2185B39EF9E2E23CA8668 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				16030720DDC2330EF23E2751 /* ConnectionStatus.swift */,
+				D8F12C3AABBF552E414828B9 /* Controls.swift */,
+				66B3B7A6AE607E13130B08A7 /* Haptics.swift */,
+				B99EE1B8DFA0ABA58CE3361B /* RemoteBackground.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1BD55BDC7EE5A81E4A61E54F /* MacRemoteCompanion */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 22E47CE85ECCC3CEC38451F0 /* Build configuration list for PBXNativeTarget "MacRemoteCompanion" */;
+			buildPhases = (
+				489D86A905943C87FF3D22B6 /* Sources */,
+				FD651E8EF4815177DA70A50F /* Resources */,
+				51B0211EE673A2025BD411EE /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MacRemoteCompanion;
+			packageProductDependencies = (
+				6777BEBADBB405C9F7C0AC88 /* MacRemoteProtocol */,
+				973F0AE35ABB5669C1134D5A /* MacRemoteCore */,
+			);
+			productName = MacRemoteCompanion;
+			productReference = 3FD2D8F7013C2E4636E19413 /* MacRemoteCompanion.app */;
+			productType = "com.apple.product-type.application";
+		};
+		246D90AA116563D458E868B2 /* MacRemoteUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7A0AE87513113DACA1EDD74E /* Build configuration list for PBXNativeTarget "MacRemoteUITests" */;
+			buildPhases = (
+				9E05A44427A30C2ABCBE3318 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8A56C2EF128ABB0A72E1E8E1 /* PBXTargetDependency */,
+			);
+			name = MacRemoteUITests;
+			packageProductDependencies = (
+			);
+			productName = MacRemoteUITests;
+			productReference = EC1F853A8C502AE591F9D5A0 /* MacRemoteUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		2EABD9CD80E34DA4289431DB /* MacRemote */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E68FF90833C74E9821E92FF8 /* Build configuration list for PBXNativeTarget "MacRemote" */;
+			buildPhases = (
+				AF67F069F0BAAEA3295CA1E1 /* Sources */,
+				EDA199F102AF2EB62E529933 /* Resources */,
+				A3C881D175E2B21D1415E845 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MacRemote;
+			packageProductDependencies = (
+				1293CC0F86A913FA36748434 /* MacRemoteProtocol */,
+				48F94B9BDC330AEAF285D5DE /* MacRemoteCore */,
+			);
+			productName = MacRemote;
+			productReference = 127B55D1FDE02A777802AC55 /* MacRemote.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		45DBA50D26D3CCD5C2210937 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1BD55BDC7EE5A81E4A61E54F = {
+						DevelopmentTeam = S5CFWAX2Y2;
+						ProvisioningStyle = Automatic;
+					};
+					246D90AA116563D458E868B2 = {
+						DevelopmentTeam = S5CFWAX2Y2;
+						ProvisioningStyle = Automatic;
+						TestTargetID = 2EABD9CD80E34DA4289431DB;
+					};
+					2EABD9CD80E34DA4289431DB = {
+						DevelopmentTeam = S5CFWAX2Y2;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 0E57B0B4DF3320DAE7063147 /* Build configuration list for PBXProject "MacRemote" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D8F62F5EA6397CE76A4B6B24;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				CD3DB537A8627C146362D5C0 /* XCLocalSwiftPackageReference "packages/MacRemoteProtocol" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A1539BBB6DF34C27D7C12054 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2EABD9CD80E34DA4289431DB /* MacRemote */,
+				1BD55BDC7EE5A81E4A61E54F /* MacRemoteCompanion */,
+				246D90AA116563D458E868B2 /* MacRemoteUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EDA199F102AF2EB62E529933 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C030C9567AC4F2C55627D541 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD651E8EF4815177DA70A50F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1CAF38A25C2E5432B4C4E81 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		489D86A905943C87FF3D22B6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3A9B5A77BB5F958C3DB73A06 /* AppCatalog.swift in Sources */,
+				7509950AE6E0DDF922D0E2F6 /* AppleScriptRunner.swift in Sources */,
+				8655A3F1038BCE0B642240FC /* ClientSession.swift in Sources */,
+				56F9374A6759C51490634EAB /* CommandRouter.swift in Sources */,
+				19B15EDC5B293CAB8EF7D435 /* Companion.swift in Sources */,
+				8DA76520C9C3F9D641769D64 /* CompanionServer.swift in Sources */,
+				106787E508C4CD9E68600C40 /* InputController.swift in Sources */,
+				0554A80D486B67B496896E39 /* LaunchAtLoginService.swift in Sources */,
+				6C151E810F92FBDE20A5C8D2 /* MacRemoteCompanionApp.swift in Sources */,
+				E8E87B8E8C001FEF984F4FB1 /* MediaAdapters.swift in Sources */,
+				D728E34D197F3001784E1048 /* MenuBarContentView.swift in Sources */,
+				F5C1553D77FF1B7C5084F252 /* MenuSnapshot.swift in Sources */,
+				0DA69FB58E38536C8F6108F4 /* NetworkAddresses.swift in Sources */,
+				64BF4BF14917A7B59A0F3EDD /* NowPlayingService.swift in Sources */,
+				285141438A38498ADB62685E /* PairedDeviceStore.swift in Sources */,
+				5194418C473F938813985A6C /* PairingApprovalPanel.swift in Sources */,
+				DCADD3BDFE98CD4F38906E03 /* PairingCoordinator.swift in Sources */,
+				4D40917219DE4213CB6A654D /* PermissionsService.swift in Sources */,
+				FF5429523B80BB1B5173347A /* StatusProvider.swift in Sources */,
+				F7F46097417E14D8D00E15CB /* SystemController.swift in Sources */,
+				208B8E052A669ADE204F194F /* VolumeController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E05A44427A30C2ABCBE3318 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B2B162B797D87D0902C1D1F /* LivePairingSmokeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AF67F069F0BAAEA3295CA1E1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				83F0B4923D02425C590D0F4F /* AppSettings.swift in Sources */,
+				8AFA280232AC7679283E1ADA /* ConnectionStatus.swift in Sources */,
+				79F13512B68BE72963968515 /* Controls.swift in Sources */,
+				FE6253426571C26EC76183AB /* DevicesView.swift in Sources */,
+				4543DC45179E43302C46D482 /* DiscoveryService.swift in Sources */,
+				2813FB7220D6DEC947B229C5 /* Haptics.swift in Sources */,
+				23AAD85E2D0E9643B6540E11 /* KeyboardView.swift in Sources */,
+				72B1898272A9D9E4C7A8736D /* LiveKeyboard.swift in Sources */,
+				95A8609FEE90554DB2AA74C7 /* MacRemoteApp.swift in Sources */,
+				C0B65B1C99857D13D72398B9 /* MediaView.swift in Sources */,
+				E811D63425F5CE75B1BA1C28 /* NavigateView.swift in Sources */,
+				E9540ACDA64102E9C1B91F6C /* PairedMacStore.swift in Sources */,
+				613A8302E0FB770C378365F8 /* RemoteBackground.swift in Sources */,
+				DDACD34D98FB154BBC3E1C0F /* RemoteSession.swift in Sources */,
+				0F5B134038AE554EBD095B4C /* RootView.swift in Sources */,
+				058A3536ED464A4950A77BAB /* SettingsView.swift in Sources */,
+				EEE89343255ABF0A2EF9F69B /* TrackpadSurfaceView.swift in Sources */,
+				BAD4BCB36E3D34419440438C /* TrackpadView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8A56C2EF128ABB0A72E1E8E1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2EABD9CD80E34DA4289431DB /* MacRemote */;
+			targetProxy = 3EFA4CAB1E4C464B2DF5A8CF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		126A02E19167E7AFE9EDECEB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "apps/MacRemote-iOS/Resources/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = MacRemote;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.restubuilds.MacRemote;
+				PRODUCT_NAME = MacRemote;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		461A987811EF078970367C0A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = S5CFWAX2Y2;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		63D76A7CE4D9A660DA367561 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.restubuilds.MacRemoteUITests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MacRemote;
+			};
+			name = Debug;
+		};
+		767C6E5236312A695FA4AEEC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "apps/MacRemote-macOS/Resources/MacRemoteCompanion.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "apps/MacRemote-macOS/Resources/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.restubuilds.MacRemoteCompanion;
+				PRODUCT_MODULE_NAME = MacRemoteCompanion;
+				PRODUCT_NAME = "MacRemote Companion";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		9E5FB17B54EC9384B9666D0D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "apps/MacRemote-macOS/Resources/MacRemoteCompanion.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "apps/MacRemote-macOS/Resources/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.restubuilds.MacRemoteCompanion;
+				PRODUCT_MODULE_NAME = MacRemoteCompanion;
+				PRODUCT_NAME = "MacRemote Companion";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		D31BAFE875C61A322C7E5218 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = S5CFWAX2Y2;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		D844BC7F8B98BBAEE74C83BD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.restubuilds.MacRemoteUITests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MacRemote;
+			};
+			name = Release;
+		};
+		E7C01623C73D3213165EA1D5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "apps/MacRemote-iOS/Resources/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = MacRemote;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.restubuilds.MacRemote;
+				PRODUCT_NAME = MacRemote;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0E57B0B4DF3320DAE7063147 /* Build configuration list for PBXProject "MacRemote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				461A987811EF078970367C0A /* Debug */,
+				D31BAFE875C61A322C7E5218 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		22E47CE85ECCC3CEC38451F0 /* Build configuration list for PBXNativeTarget "MacRemoteCompanion" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E5FB17B54EC9384B9666D0D /* Debug */,
+				767C6E5236312A695FA4AEEC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7A0AE87513113DACA1EDD74E /* Build configuration list for PBXNativeTarget "MacRemoteUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63D76A7CE4D9A660DA367561 /* Debug */,
+				D844BC7F8B98BBAEE74C83BD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E68FF90833C74E9821E92FF8 /* Build configuration list for PBXNativeTarget "MacRemote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E7C01623C73D3213165EA1D5 /* Debug */,
+				126A02E19167E7AFE9EDECEB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		CD3DB537A8627C146362D5C0 /* XCLocalSwiftPackageReference "packages/MacRemoteProtocol" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = packages/MacRemoteProtocol;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1293CC0F86A913FA36748434 /* MacRemoteProtocol */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MacRemoteProtocol;
+		};
+		48F94B9BDC330AEAF285D5DE /* MacRemoteCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MacRemoteCore;
+		};
+		6777BEBADBB405C9F7C0AC88 /* MacRemoteProtocol */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MacRemoteProtocol;
+		};
+		973F0AE35ABB5669C1134D5A /* MacRemoteCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MacRemoteCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 45DBA50D26D3CCD5C2210937 /* Project object */;
+}

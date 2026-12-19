@@ -1,0 +1,139 @@
+name: MacRemote
+options:
+  bundleIdPrefix: dev.restubuilds
+  createIntermediateGroups: true
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "26.1"
+    macOS: "26.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    # Your Apple Developer team. A stable signature keeps macOS privacy permissions
+    # and Keychain access across rebuilds.
+    DEVELOPMENT_TEAM: S5CFWAX2Y2
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: YES
+
+packages:
+  MacRemoteProtocol:
+    path: packages/MacRemoteProtocol
+
+targets:
+  MacRemote:
+    type: application
+    platform: iOS
+    sources:
+      - path: apps/MacRemote-iOS
+    dependencies:
+      - package: MacRemoteProtocol
+        product: MacRemoteProtocol
+      - package: MacRemoteProtocol
+        product: MacRemoteCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.restubuilds.MacRemote
+        PRODUCT_NAME: MacRemote
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_KEY_CFBundleDisplayName: MacRemote
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: apps/MacRemote-iOS/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: MacRemote
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIRequiredDeviceCapabilities:
+          - arm64
+        NSLocalNetworkUsageDescription: MacRemote finds and controls your Mac over your local Wi-Fi network.
+        NSBonjourServices:
+          - _macremote._tcp
+        ITSAppUsesNonExemptEncryption: false
+
+  MacRemoteCompanion:
+    type: application
+    platform: macOS
+    sources:
+      - path: apps/MacRemote-macOS
+    dependencies:
+      - package: MacRemoteProtocol
+        product: MacRemoteProtocol
+      - package: MacRemoteProtocol
+        product: MacRemoteCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.restubuilds.MacRemoteCompanion
+        PRODUCT_NAME: MacRemote Companion
+        PRODUCT_MODULE_NAME: MacRemoteCompanion
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_ENTITLEMENTS: apps/MacRemote-macOS/Resources/MacRemoteCompanion.entitlements
+        COMBINE_HIDPI_IMAGES: YES
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: apps/MacRemote-macOS/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: MacRemote Companion
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSUIElement: true
+        NSSupportsAutomaticTermination: false
+        NSSupportsSuddenTermination: false
+        NSHumanReadableCopyright: ""
+        NSLocalNetworkUsageDescription: MacRemote Companion lets your paired iPhone find and control this Mac over your local network.
+        NSAppleEventsUsageDescription: MacRemote Companion reads what’s playing so your iPhone can show it.
+        NSBonjourServices:
+          - _macremote._tcp
+
+  MacRemoteUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: tests/MacRemoteUITests
+    dependencies:
+      - target: MacRemote
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.restubuilds.MacRemoteUITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: MacRemote
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+
+schemes:
+  MacRemote:
+    build:
+      targets:
+        MacRemote: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - MacRemoteUITests
+  MacRemoteCompanion:
+    build:
+      targets:
+        MacRemoteCompanion: all
+    run:
+      config: Debug
