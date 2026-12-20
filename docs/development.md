@@ -50,3 +50,10 @@ TEST_RUNNER_MACREMOTE_LIVE=1 xcodebuild test -scheme MacRemote \
 ## Continuous integration
 
 [`.github/workflows/build.yml`](../.github/workflows/build.yml) runs on every push to `main` and every pull request. It runs the protocol tests and builds both apps without signing, with Xcode 26.6 and 27.2.
+
+[`.github/workflows/release.yml`](../.github/workflows/release.yml) runs when a release is published. It builds both apps and attaches them to the release, with checksums:
+
+- **Mac companion:** a zip of the app, signed ad hoc, for Apple silicon and Intel.
+- **iPhone app:** an unsigned IPA for sideloading tools, which sign it when they install it.
+
+It fails if the tag doesn't match `MARKETING_VERSION` in `project.yml`, so bump the version before tagging. To add builds to an existing release, run the workflow from the Actions tab with the release's tag.

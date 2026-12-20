@@ -1,0 +1,69 @@
+name: Release
+
+# Builds both apps and attaches them to a GitHub release when it's published.
+# To add builds to an existing release, run this workflow by hand with its tag.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, such as v1.0.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Attach builds
+    runs-on: xcode-27
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+
+      # Signed ad hoc: without a Developer ID certificate, the app can't be notarized,
+      # but it keeps its entitlements and hardened runtime.
+      - name: Build the Mac companion
+        run: >
+          xcodebuild build -quiet
+          -project MacRemote.xcodeproj
+          -scheme MacRemoteCompanion
+          -configuration Release
+          -destination generic/platform=macOS
+          -derivedDataPath .build/DerivedData
+          CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+
+      # Unsigned: sideloading tools sign it with the installer's Apple ID.
+      - name: Build the iPhone app
+        run: >
+          xcodebuild build -quiet
+          -project MacRemote.xcodeproj
+          -scheme MacRemote
+          -configuration Release
+          -destination generic/platform=iOS
+          -derivedDataPath .build/DerivedData
+          CODE_SIGNING_ALLOWED=NO
+
+      - name: Package
+        run: |
+          PRODUCTS=.build/DerivedData/Build/Products
+          VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$PRODUCTS/Release/MacRemote Companion.app/Contents/Info.plist")
+          if [ "v$VERSION" != "$TAG" ]; then
+            echo "::error::The apps are version $VERSION, but the release is $TAG. Update MARKETING_VERSION in project.yml."
+            exit 1
+          fi
+
+          mkdir -p dist/Payload
+          ditto -c -k --keepParent "$PRODUCTS/Release/MacRemote Companion.app" "dist/MacRemote-Companion-$VERSION.zip"
+          cp -R "$PRODUCTS/Release-iphoneos/MacRemote.app" dist/Payload/
+          (cd dist && zip -qry "MacRemote-$VERSION.ipa" Payload && rm -rf Payload)
+          (cd dist && shasum -a 256 *.zip *.ipa > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - name: Upload
+        run: gh release upload "$TAG" dist/* --clobber
