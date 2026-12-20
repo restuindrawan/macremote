@@ -17,5 +17,6 @@ xcodebuild -project MacRemote.xcodeproj -scheme MacRemote -configuration Debug \
     -destination "id=$DEVICE" -derivedDataPath .build/DerivedData \
     -allowProvisioningUpdates -allowProvisioningDeviceRegistration -quiet build
 
-xcrun devicectl device install app --device "$DEVICE" .build/DerivedData/Build/Products/Debug-iphoneos/MacRemote.app
-xcrun devicectl device process launch --device "$DEVICE" dev.restubuilds.MacRemote
+APP=.build/DerivedData/Build/Products/Debug-iphoneos/MacRemote.app
+xcrun devicectl device install app --device "$DEVICE" "$APP"
+xcrun devicectl device process launch --device "$DEVICE" "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")"

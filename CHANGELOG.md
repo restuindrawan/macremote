@@ -47,6 +47,6 @@ The first release: control a Mac from an iPhone over local Wi-Fi, with no accoun
 ### Requirements
 
 - **Devices:** iOS 26.1 or later, and macOS 26 or later.
-- **Building:** Xcode 26 or later, and XcodeGen. See the [README](README.md#build-and-run).
+- **Building:** Xcode 26 or later, and XcodeGen. See the [README](README.md#install).
 
 [1.0.0]: https://github.com/restuindrawan/macremote/releases/tag/v1.0.0

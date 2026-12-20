@@ -1,0 +1,54 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Protocol tests
+    runs-on: xcode-27
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run tests
+        working-directory: packages/MacRemoteProtocol
+        run: swift test
+
+  build:
+    name: ${{ matrix.app.name }} (Xcode ${{ matrix.xcode.version }})
+    runs-on: ${{ matrix.xcode.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - { name: Mac companion, scheme: MacRemoteCompanion, destination: generic/platform=macOS }
+          - { name: iPhone app, scheme: MacRemote, destination: generic/platform=iOS }
+        # The oldest supported Xcode, and the one the apps are developed with.
+        xcode:
+          - { version: "26.6", runner: macos-26 }
+          - { version: "27.2", runner: xcode-27 }
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode.version }}.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+      # Builds without signing, so no Apple developer account is needed.
+      - name: Build
+        run: >
+          xcodebuild build -quiet
+          -project MacRemote.xcodeproj
+          -scheme "${{ matrix.app.scheme }}"
+          -configuration Release
+          -destination "${{ matrix.app.destination }}"
+          -derivedDataPath .build/DerivedData
+          CODE_SIGNING_ALLOWED=NO
