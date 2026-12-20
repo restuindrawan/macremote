@@ -5,32 +5,23 @@ struct NavigateView: View {
     @Environment(RemoteSession.self) private var session
 
     var body: some View {
-        // Same structure as the Trackpad tab: main control fills the space,
-        // the button row sits at the bottom with the same spacing and margins.
-        VStack(spacing: Metrics.controlSpacing + 4) {
+        // Same structure as the Trackpad tab.
+        RemoteControlsLayout {
             DPad { action in
                 session.perform(.navigation(action), feedback: action == .select ? .press : .tap)
             }
             .frame(maxWidth: 340)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            GlassEffectContainer(spacing: 4) {
-                HStack(spacing: Metrics.controlSpacing) {
-                    ControlButton(title: "Back", systemImage: "chevron.backward") {
-                        session.perform(.navigation(.back))
-                    }
-                    ControlButton(title: "Home", systemImage: "house") {
-                        session.perform(.navigation(.home))
-                    }
-                    ControlButton(title: "Esc", systemImage: "escape") {
-                        session.perform(.navigation(.escape))
-                    }
-                }
+        } buttons: {
+            ControlButton(title: "Back", systemImage: "chevron.backward") {
+                session.perform(.navigation(.back))
+            }
+            ControlButton(title: "Home", systemImage: "house") {
+                session.perform(.navigation(.home))
+            }
+            ControlButton(title: "Esc", systemImage: "escape") {
+                session.perform(.navigation(.escape))
             }
         }
-        .padding(.horizontal, Metrics.margin)
-        .padding(.top, 8)
-        .padding(.bottom, Metrics.margin)
     }
 }
 
@@ -73,6 +64,7 @@ struct DPad: View {
                 } label: {
                     Text("OK")
                         .font(.system(size: centerSize * 0.24, weight: .bold, design: .rounded))
+                        .foregroundStyle(Color.accentForeground)
                         .frame(width: centerSize, height: centerSize)
                 }
                 .buttonStyle(.glassProminent)

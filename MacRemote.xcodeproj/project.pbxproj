@@ -34,12 +34,14 @@
 		79F13512B68BE72963968515 /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8F12C3AABBF552E414828B9 /* Controls.swift */; };
 		83F0B4923D02425C590D0F4F /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC211ACED67B6C5DBC6B9B7 /* AppSettings.swift */; };
 		8655A3F1038BCE0B642240FC /* ClientSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 990914D416511490271C3D44 /* ClientSession.swift */; };
+		8A79C4346F13FAB347AC80F6 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 0B5D91E07029D313003DE12C /* AppIcon.icon */; };
 		8AFA280232AC7679283E1ADA /* ConnectionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16030720DDC2330EF23E2751 /* ConnectionStatus.swift */; };
 		8DA76520C9C3F9D641769D64 /* CompanionServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23582376F8240F7451E4B818 /* CompanionServer.swift */; };
 		95A8609FEE90554DB2AA74C7 /* MacRemoteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCBA75A4D2B5DEB7C3B03693 /* MacRemoteApp.swift */; };
 		BAD4BCB36E3D34419440438C /* TrackpadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87C7D7572C36C0AA31B54A7 /* TrackpadView.swift */; };
 		C030C9567AC4F2C55627D541 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 534F8E7ABF96EFDBD695D961 /* Assets.xcassets */; };
 		C0B65B1C99857D13D72398B9 /* MediaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 565696F3C2398A43B10913D6 /* MediaView.swift */; };
+		D05057FE620A9B569928A38A /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 0B5D91E07029D313003DE12C /* AppIcon.icon */; };
 		D728E34D197F3001784E1048 /* MenuBarContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD232245CC7209F763033814 /* MenuBarContentView.swift */; };
 		DCADD3BDFE98CD4F38906E03 /* PairingCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B77AB0974E7407EADD6C9EC /* PairingCoordinator.swift */; };
 		DDACD34D98FB154BBC3E1C0F /* RemoteSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09526F303F0A7CB5C2B10D51 /* RemoteSession.swift */; };
@@ -67,6 +69,7 @@
 
 /* Begin PBXFileReference section */
 		09526F303F0A7CB5C2B10D51 /* RemoteSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteSession.swift; sourceTree = "<group>"; };
+		0B5D91E07029D313003DE12C /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		127B55D1FDE02A777802AC55 /* MacRemote.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MacRemote.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		16030720DDC2330EF23E2751 /* ConnectionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionStatus.swift; sourceTree = "<group>"; };
 		16C92EE7111944F4F5C09CDE /* AppleScriptRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleScriptRunner.swift; sourceTree = "<group>"; };
@@ -162,6 +165,7 @@
 			children = (
 				3F3A98D1F18CCDBEDF754157 /* MacRemote-iOS */,
 				8DC7CC75B09B8219BE13DA2E /* MacRemote-macOS */,
+				FDA4AF20127BC48309554A38 /* Shared */,
 			);
 			path = apps;
 			sourceTree = "<group>";
@@ -431,6 +435,14 @@
 			path = Input;
 			sourceTree = "<group>";
 		};
+		FDA4AF20127BC48309554A38 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				0B5D91E07029D313003DE12C /* AppIcon.icon */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		FFA2185B39EF9E2E23CA8668 /* DesignSystem */ = {
 			isa = PBXGroup;
 			children = (
@@ -558,6 +570,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8A79C4346F13FAB347AC80F6 /* AppIcon.icon in Resources */,
 				C030C9567AC4F2C55627D541 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -566,6 +579,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D05057FE620A9B569928A38A /* AppIcon.icon in Resources */,
 				E1CAF38A25C2E5432B4C4E81 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -724,7 +738,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -852,7 +866,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

@@ -2,7 +2,7 @@
 
 Control a Mac from your iPhone over local Wi-Fi: no account, no cloud, and no extra remote, keyboard, or mouse.
 
-- **MacRemote** (iOS 26.1+): a Liquid Glass remote with Navigate, Trackpad, Media, and Keyboard tabs.
+- **MacRemote** (iOS 26.1+): a Liquid Glass remote with Navigate, Trackpad, Media, and Keyboard tabs, in portrait and landscape.
 - **MacRemote Companion** (macOS 26+): a menu bar app that the iPhone discovers, pairs with, and controls.
 
 See [docs/product-plan.md](docs/product-plan.md) for the product plan.
@@ -18,7 +18,7 @@ See [docs/product-plan.md](docs/product-plan.md) for the product plan.
 | Play/Pause, Next, Previous, sent to the app whose title the iPhone shows: Music, TV, Spotify, VLC, QuickTime, or YouTube in a browser | ✅ |
 | What's playing, with the app's icon (opt-in, through AppleScript) | ✅ |
 | Volume slider, steps, and mute through Core Audio, with the on-screen HUD when allowed | ✅ |
-| Trackpad: move, tap/double-tap/right-click, two-finger scroll, hold-to-drag | ✅ |
+| Trackpad: move, tap/double-tap/right-click, two-finger scroll, hold-to-drag with drag lock | ✅ |
 | Live typing, Send Text, special keys, shortcuts | ✅ |
 | App launcher with icons, Sleep Display, Sleep Mac (with confirmation) | ✅ |
 | Auto-reconnect: backoff, heartbeat, network-change and foreground triggers | ✅ |
@@ -30,6 +30,7 @@ See [docs/product-plan.md](docs/product-plan.md) for the product plan.
 apps/
   MacRemote-iOS/        iPhone app (SwiftUI)
   MacRemote-macOS/      Menu bar companion (SwiftUI + AppKit)
+  Shared/               App icon (Icon Composer), shared by both apps
 packages/
   MacRemoteProtocol/    Shared Swift package
     MacRemoteProtocol   Messages, pairing, authentication, encryption, validation
@@ -38,7 +39,7 @@ packages/
 tests/
   MacRemoteUITests/     Live end-to-end smoke test (opt-in)
 docs/                   Architecture, protocol, security, permissions
-scripts/                Icon generator, install scripts
+scripts/                Icon generator (`swift scripts/generate-icons.swift`), install scripts
 project.yml             XcodeGen project definition
 ```
 
@@ -85,6 +86,7 @@ TEST_RUNNER_MACREMOTE_LIVE=1 xcodebuild test -scheme MacRemote \
 - [Protocol](docs/protocol.md): message formats, commands, events, error codes
 - [Security](docs/security.md): pairing, authentication, encryption, threat model
 - [Permissions](docs/permissions.md): what macOS and iOS ask for, and why
+- [Changelog](CHANGELOG.md): what changed in each release
 
 ## License
 

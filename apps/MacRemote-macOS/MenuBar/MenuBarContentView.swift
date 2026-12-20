@@ -193,23 +193,23 @@ private struct PermissionSection: View {
 
         MenuSection(
             title: "Keyboard and Pointer Control",
-            footer: "Volume, app launching, and sleep work without it. Already switched on? Remove MacRemote Companion with −, add it again, then relaunch."
+            footer: "Volume, app launching, and sleep work without it."
         ) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .foregroundStyle(.orange)
                         .frame(width: 16)
-                    Text("Navigation, typing, the trackpad, and media keys need \(permissions.settingName).")
+                    Text("Needed for navigation, typing, and the trackpad.")
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
                     if permissions.usesProtectionOverride {
                         VStack(alignment: .leading, spacing: 4) {
-                            step(1, "Open Privacy & Security, then System & App Protection Override.")
-                            step(2, "Click +, then choose MacRemote Companion.")
-                            step(3, "Choose Bypass System Protections to control any app, or Choose Apps and set each app you use to At Any Time.")
+                            step(1, "Open **System & App Protection Override**.")
+                            step(2, "Click **+** and add MacRemote Companion.")
+                            step(3, "Choose **Bypass System Protections**.")
                         }
                     }
 
@@ -223,7 +223,7 @@ private struct PermissionSection: View {
                                 permissions.relaunch()
                             }
                             .buttonStyle(.bordered)
-                            .help("Relaunch MacRemote so macOS applies the new permission")
+                            .help("Relaunch so macOS applies the permission. If it was already on, remove MacRemote Companion with −, add it again, then relaunch.")
                         }
                     }
                     .controlSize(.small)
@@ -236,7 +236,7 @@ private struct PermissionSection: View {
             if permissions.usesProtectionOverride {
                 RowDivider()
                 MenuRow {
-                    Text("Allowed specific apps only?")
+                    Text("Chose specific apps instead?")
                         .foregroundStyle(.secondary)
                     Spacer(minLength: 8)
                     Button("Confirm") {
@@ -244,12 +244,13 @@ private struct PermissionSection: View {
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.small)
+                    .help("Set each app to At Any Time. macOS doesn’t report access for specific apps, so confirming hides this card.")
                 }
             }
         }
     }
 
-    private func step(_ number: Int, _ text: String) -> some View {
+    private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
             Text("\(number).")
                 .monospacedDigit()

@@ -16,6 +16,7 @@ enum RemoteTab: String, Hashable {
 
 struct RootView: View {
     @Environment(RemoteSession.self) private var session
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var selectedTab: RemoteTab = .initial
     @State private var showingDevices = false
     @State private var showingSettings = false
@@ -35,8 +36,9 @@ struct RootView: View {
                 screen { KeyboardView() }
             }
         }
-        // Kept through short reconnects, so the controls above it don't jump.
-        .tabViewBottomAccessory(isEnabled: selectedTab != .media && session.controlsEnabled) {
+        // Kept through short reconnects, so the controls above it don't jump. Hidden in
+        // landscape, where it would take a third of the height from the D-pad and trackpad.
+        .tabViewBottomAccessory(isEnabled: selectedTab != .media && session.controlsEnabled && verticalSizeClass != .compact) {
             MediaAccessoryBar {
                 selectedTab = .media
             }
@@ -63,6 +65,13 @@ struct RootView: View {
             if session.store.macs.isEmpty, !session.isConnected {
                 showingDevices = true
             }
+            #if DEBUG
+            // Launch with `-Orientation landscape` to rotate without turning the phone.
+            if UserDefaults.standard.string(forKey: "Orientation") == "landscape",
+               let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
+                scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight))
+            }
+            #endif
         }
         .onChange(of: session.isPairing) { _, isPairing in
             if isPairing, !showingDevices {
@@ -133,9 +142,15 @@ struct RemoteScreen<Content: View>: View {
 /// receiving input, or the connection status when there's no icon to show.
 private struct RemoteTitle: View {
     @Environment(RemoteSession.self) private var session
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     var body: some View {
-        VStack(spacing: 2) {
+        // One line in landscape, where the navigation bar is short.
+        let layout = verticalSizeClass == .compact
+            ? AnyLayout(HStackLayout(spacing: 8))
+            : AnyLayout(VStackLayout(spacing: 2))
+
+        layout {
             HStack(spacing: 5) {
                 Text(session.navigationTitle)
                     .font(.headline)

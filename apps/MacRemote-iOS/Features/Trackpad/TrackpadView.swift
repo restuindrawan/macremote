@@ -11,7 +11,7 @@ struct TrackpadView: View {
     private let surfaceShape = RoundedRectangle(cornerRadius: Metrics.surfaceRadius, style: .continuous)
 
     var body: some View {
-        VStack(spacing: Metrics.controlSpacing + 4) {
+        RemoteControlsLayout {
             ZStack {
                 TrackpadSurface(speed: settings.pointerSpeed, naturalScrolling: settings.naturalScrolling) { event in
                     handle(event)
@@ -40,29 +40,22 @@ struct TrackpadView: View {
             .accessibilityElement()
             .accessibilityLabel("Trackpad")
             .accessibilityHint("Move one finger to move the pointer. Tap to click.")
-
-            GlassEffectContainer(spacing: 4) {
-                HStack(spacing: Metrics.controlSpacing) {
-                    ControlButton(title: "Click", systemImage: "cursorarrow.click") {
-                        session.perform(.pointerClick(button: .left, count: 1))
-                    }
-                    ControlButton(
-                        title: isTyping ? "Hide Keyboard" : "Type on Mac",
-                        systemImage: isTyping ? "keyboard.chevron.compact.down" : "keyboard",
-                        isProminent: isTyping
-                    ) {
-                        withAnimation(.smooth) { isTyping.toggle() }
-                        Haptics.tap()
-                    }
-                    ControlButton(title: "Right Click", systemImage: "contextualmenu.and.cursorarrow") {
-                        session.perform(.pointerClick(button: .right, count: 1))
-                    }
-                }
+        } buttons: {
+            ControlButton(title: "Click", systemImage: "cursorarrow.click") {
+                session.perform(.pointerClick(button: .left, count: 1))
+            }
+            ControlButton(
+                title: isTyping ? "Hide Keyboard" : "Type on Mac",
+                systemImage: isTyping ? "keyboard.chevron.compact.down" : "keyboard",
+                isProminent: isTyping
+            ) {
+                withAnimation(.smooth) { isTyping.toggle() }
+                Haptics.tap()
+            }
+            ControlButton(title: "Right Click", systemImage: "contextualmenu.and.cursorarrow") {
+                session.perform(.pointerClick(button: .right, count: 1))
             }
         }
-        .padding(.horizontal, Metrics.margin)
-        .padding(.top, 8)
-        .padding(.bottom, Metrics.margin)
         .animation(.smooth, value: hasInteracted)
         .animation(.smooth, value: isDragging)
         .liveTyping(isActive: $isTyping)

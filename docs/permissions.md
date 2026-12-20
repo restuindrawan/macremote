@@ -15,7 +15,7 @@ Where that privilege lives depends on the macOS version:
 
 - **macOS 27.3 and later:** Privacy & Security → **System & App Protection Override**. Requesting access no longer shows a prompt or adds the app to the list. Click **+**, choose MacRemote Companion (it appears under "Recently requested"), then pick one:
   - **Bypass System Protections:** works with any app. Asks for your password.
-  - **Choose Apps:** works only in the apps you pick. Set each one to **At Any Time**; **Ask First** prompts on the Mac for every app, which doesn't work from the couch. No public API reports per-app grants, so choose **I chose specific apps** in the menu to stop the setup card from showing.
+  - **Choose Apps:** works only in the apps you pick. Set each one to **At Any Time**; **Ask First** prompts on the Mac for every app, which doesn't work from the couch. No public API reports per-app grants, so click **Confirm** next to **Chose specific apps instead?** in the menu to stop the setup card from showing.
 - **Earlier versions:** Privacy & Security → **Accessibility**.
 
 These work without it:

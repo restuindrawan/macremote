@@ -22,7 +22,13 @@ sleep 1
 rm -rf "$INSTALLED"
 ditto "$BUILT" "$INSTALLED"
 
+# ditto keeps the build's folder date, which macOS uses to cache the app's icon.
+# A fresh date makes Finder, Spotlight, and the menu pick up icon changes.
+LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+touch "$INSTALLED"
+"$LSREGISTER" -f "$INSTALLED"
+
 # Forget the build copy so macOS opens the installed one.
-/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -u "$BUILT" 2>/dev/null || true
+"$LSREGISTER" -u "$BUILT" 2>/dev/null || true
 
 open "$INSTALLED"

@@ -181,9 +181,12 @@ private struct KeysSection: View {
         KeyItem(title: "Right", systemImage: "arrow.right", key: .right, repeats: true),
     ]
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 4)
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     var body: some View {
+        // Three rows of four in portrait, two rows of six in landscape.
+        let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: verticalSizeClass == .compact ? 6 : 4)
+
         Section("Keys") {
             LazyVGrid(columns: columns, spacing: 8) {
                 ForEach(keys) { item in

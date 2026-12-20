@@ -124,7 +124,7 @@ struct RemoteUnavailableView: View {
                 Text("Open MacRemote Companion on your Mac to get started.")
             } actions: {
                 Button("Pair a Mac", action: showDevices)
-                    .buttonStyle(.borderedProminent)
+                    .prominentButtonStyle()
             }
 
         case .searching(let name):
@@ -154,7 +154,7 @@ struct RemoteUnavailableView: View {
                 Text("Check that your Mac is awake and on the same Wi‑Fi network.")
             } actions: {
                 Button("Try Again", action: session.retryNow)
-                    .buttonStyle(.borderedProminent)
+                    .prominentButtonStyle()
                 Button("Choose Another Mac", action: showDevices)
             }
 
@@ -175,10 +175,10 @@ struct RemoteUnavailableView: View {
             } actions: {
                 if session.needsRepair {
                     Button("Pair Again", action: session.repairSelectedMac)
-                        .buttonStyle(.borderedProminent)
+                        .prominentButtonStyle()
                 } else {
                     Button("Try Again", action: session.retryNow)
-                        .buttonStyle(.borderedProminent)
+                        .prominentButtonStyle()
                 }
                 Button("Choose Another Mac", action: showDevices)
             }

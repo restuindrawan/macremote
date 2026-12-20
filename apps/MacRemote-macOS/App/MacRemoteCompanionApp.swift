@@ -38,7 +38,7 @@ private struct MenuBarIcon: View {
 
     var body: some View {
         let connected = !companion.server.connectedSessions.isEmpty
-        Image(systemName: connected ? "appletvremote.gen4.fill" : "appletvremote.gen4")
+        Image(connected ? .menuBarIconConnected : .menuBarIcon)
             .accessibilityLabel(connected ? "MacRemote, iPhone connected" : "MacRemote")
     }
 }

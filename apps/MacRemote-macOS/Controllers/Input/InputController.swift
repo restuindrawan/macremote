@@ -9,6 +9,9 @@ final class InputController {
     private let source = CGEventSource(stateID: .hidSystemState)
     private var pressedButtons: Set<MouseButton> = []
     private var scrollRemainder = CGPoint.zero
+    /// Where the last move put the pointer, and when.
+    private var lastPointerTarget: CGPoint?
+    private var lastPointerMove = ContinuousClock.now
 
     // MARK: Keyboard
 
@@ -59,8 +62,10 @@ final class InputController {
     // MARK: Pointer
 
     func movePointer(dx: Double, dy: Double) {
-        let current = currentLocation()
+        let current = pointerLocation()
         let target = clampToDisplays(CGPoint(x: current.x + dx, y: current.y + dy), from: current)
+        lastPointerTarget = target
+        lastPointerMove = .now
 
         let type: CGEventType
         let button: CGMouseButton
@@ -84,7 +89,7 @@ final class InputController {
     /// Posts one click. The phone sends `count` 2 or 3 for taps in quick succession,
     /// which macOS treats as double- and triple-clicks.
     func click(_ button: MouseButton, count: Int) {
-        let location = currentLocation()
+        let location = pointerLocation()
         let (downType, upType, cgButton) = Self.eventTypes(for: button)
         let clickState = Int64(max(1, count))
         let down = CGEvent(mouseEventSource: source, mouseType: downType, mouseCursorPosition: location, mouseButton: cgButton)
@@ -101,7 +106,7 @@ final class InputController {
         let event = CGEvent(
             mouseEventSource: source,
             mouseType: pressed ? downType : upType,
-            mouseCursorPosition: currentLocation(),
+            mouseCursorPosition: pointerLocation(),
             mouseButton: cgButton
         )
         event?.setIntegerValueField(.mouseEventClickState, value: 1)
@@ -175,8 +180,14 @@ final class InputController {
 
     // MARK: Helpers
 
-    private func currentLocation() -> CGPoint {
-        CGEvent(source: nil)?.location ?? .zero
+    /// The pointer's position for the next event. Moves arrive milliseconds apart, often
+    /// before the cursor has caught up with the last one, so a recent move's target is
+    /// used instead of the reported position, which would drop part of the movement.
+    private func pointerLocation() -> CGPoint {
+        if let lastPointerTarget, ContinuousClock.now - lastPointerMove < .milliseconds(100) {
+            return lastPointerTarget
+        }
+        return CGEvent(source: nil)?.location ?? .zero
     }
 
     private func clampToDisplays(_ point: CGPoint, from current: CGPoint) -> CGPoint {
