@@ -1,0 +1,967 @@
+{
+  "about" : "Test data from the released Swift protocol code of MacRemote 1.0.0 (commit 7d6c6d4), run with fixed keys. Binary values are hex. JSON field order does not matter. The keys are for tests only.",
+  "acceptOrRefuse" : [
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"navigation\",\"value\":\"up\",\"extra\":{\"a\":1}}",
+      "readAs" : "{\"action\":\"navigation\",\"id\":\"x1\",\"type\":\"command\",\"value\":\"up\",\"version\":1}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidParameters",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"navigation\",\"value\":\"sideways\"}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidParameters",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"navigation\"}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"pointer.click\"}",
+      "readAs" : "{\"action\":\"pointer.click\",\"id\":\"x1\",\"payload\":{\"button\":\"left\",\"count\":1},\"type\":\"command\",\"version\":1}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"pointer.click\",\"payload\":{\"count\":3}}",
+      "readAs" : "{\"action\":\"pointer.click\",\"id\":\"x1\",\"payload\":{\"button\":\"left\",\"count\":3},\"type\":\"command\",\"version\":1}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidParameters",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"pointer.click\",\"payload\":{\"count\":4}}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidParameters",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"pointer.click\",\"payload\":{\"count\":0}}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidMessage",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"pointer.click\",\"payload\":{\"button\":\"middle\"}}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidParameters",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"pointer.button\"}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"pointer.scroll\",\"payload\":{\"dy\":2000}}",
+      "readAs" : "{\"action\":\"pointer.scroll\",\"id\":\"x1\",\"payload\":{\"dx\":0,\"dy\":2000},\"type\":\"command\",\"version\":1}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidParameters",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"pointer.scroll\",\"payload\":{\"dx\":2}}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidParameters",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"pointer.move\",\"payload\":{\"dx\":2000.5,\"dy\":0}}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"pointer.move\",\"payload\":{\"dx\":-2000,\"dy\":2000}}",
+      "readAs" : "{\"action\":\"pointer.move\",\"id\":\"x1\",\"payload\":{\"dx\":-2000,\"dy\":2000},\"type\":\"command\",\"version\":1}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidParameters",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"volume.set\",\"payload\":{\"level\":1.01}}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"volume.set\",\"payload\":{\"level\":1}}",
+      "readAs" : "{\"action\":\"volume.set\",\"id\":\"x1\",\"payload\":{\"level\":1},\"type\":\"command\",\"version\":1}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidParameters",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"volume.set\"}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidParameters",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"keyboard.text\",\"value\":\"\"}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"keyboard.text\",\"value\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+      "readAs" : "{\"action\":\"keyboard.text\",\"id\":\"x1\",\"type\":\"command\",\"value\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"version\":1}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidParameters",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"keyboard.text\",\"value\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"keyboard.text\",\"value\":\"👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦\"}",
+      "readAs" : "{\"action\":\"keyboard.text\",\"id\":\"x1\",\"type\":\"command\",\"value\":\"👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦\",\"version\":1}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"keyboard.key\",\"value\":\"q\",\"payload\":{\"modifiers\":[\"command\"]}}",
+      "readAs" : "{\"action\":\"keyboard.key\",\"id\":\"x1\",\"payload\":{\"modifiers\":[\"command\"]},\"type\":\"command\",\"value\":\"q\",\"version\":1}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidParameters",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"keyboard.key\",\"value\":\"q\",\"payload\":{\"modifiers\":[\"command\",\"command\"]}}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidMessage",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"keyboard.key\",\"value\":\"q\",\"payload\":{\"modifiers\":[\"windows\"]}}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidParameters",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"keyboard.key\",\"value\":\"f5\"}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidParameters",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"app.launch\",\"value\":\"C:\\\\Windows\\\\notepad.exe\"}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"app.launch\",\"value\":\"win-1f2e3d4c\"}",
+      "readAs" : "{\"action\":\"app.launch\",\"id\":\"x1\",\"type\":\"command\",\"value\":\"win-1f2e3d4c\",\"version\":1}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidParameters",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"app.launch\",\"value\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "unknownCommand",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"x1\",\"action\":\"shell.run\",\"value\":\"calc\"}"
+    },
+    {
+      "accepted" : false,
+      "errorCode" : "invalidMessage",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"\",\"action\":\"ping\"}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii\",\"action\":\"ping\"}",
+      "readAs" : "{\"action\":\"ping\",\"id\":\"iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii\",\"type\":\"command\",\"version\":1}"
+    },
+    {
+      "accepted" : false,
+      "errorCode" : "invalidMessage",
+      "json" : "{\"version\":1,\"type\":\"command\",\"id\":\"iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii\",\"action\":\"ping\"}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "unsupportedVersion",
+      "json" : "{\"version\":2,\"type\":\"command\",\"id\":\"x1\",\"action\":\"ping\"}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidMessage",
+      "json" : "{\"type\":\"command\",\"id\":\"x1\",\"action\":\"ping\"}"
+    },
+    {
+      "accepted" : false,
+      "answerID" : "x1",
+      "errorCode" : "invalidMessage",
+      "json" : "{\"version\":1,\"type\":\"query\",\"id\":\"x1\"}"
+    },
+    {
+      "accepted" : false,
+      "errorCode" : "invalidMessage",
+      "json" : "not json"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"event\",\"event\":\"mac.status\",\"payload\":{\"macName\":\"PC\",\"isMuted\":false,\"canControlVolume\":true,\"inputPermissionGranted\":true,\"platform\":\"windows\"}}",
+      "readAs" : "{\"event\":\"mac.status\",\"payload\":{\"canControlVolume\":true,\"inputPermissionGranted\":true,\"isMuted\":false,\"macName\":\"PC\"},\"type\":\"event\",\"version\":1}"
+    },
+    {
+      "accepted" : false,
+      "errorCode" : "invalidMessage",
+      "json" : "{\"version\":1,\"type\":\"event\",\"event\":\"mac.status\",\"payload\":{\"macName\":\"PC\",\"canControlVolume\":true,\"inputPermissionGranted\":true}}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"event\",\"event\":\"media.nowPlaying\",\"payload\":{\"item\":null}}",
+      "readAs" : "{\"event\":\"media.nowPlaying\",\"payload\":{},\"type\":\"event\",\"version\":1}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"event\",\"event\":\"media.nowPlaying\",\"payload\":{}}",
+      "readAs" : "{\"event\":\"media.nowPlaying\",\"payload\":{},\"type\":\"event\",\"version\":1}"
+    },
+    {
+      "accepted" : false,
+      "errorCode" : "invalidMessage",
+      "json" : "{\"version\":1,\"type\":\"event\",\"event\":\"pc.battery\",\"payload\":{}}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"response\",\"id\":\"c1\",\"success\":false}",
+      "readAs" : "{\"error\":{\"code\":\"failed\",\"message\":\"The command failed.\"},\"id\":\"c1\",\"success\":false,\"type\":\"response\",\"version\":1}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"response\",\"id\":\"c1\",\"success\":false,\"error\":{\"code\":\"brandNew\",\"message\":\"m\"}}",
+      "readAs" : "{\"error\":{\"code\":\"unknown\",\"message\":\"m\"},\"id\":\"c1\",\"success\":false,\"type\":\"response\",\"version\":1}"
+    }
+  ],
+  "acceptOrRefuseHandshake" : [
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"handshake\",\"step\":\"pair.awaitingApproval\"}",
+      "readAs" : "{\"payload\":{},\"step\":\"pair.awaitingApproval\",\"type\":\"handshake\",\"version\":1}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"handshake\",\"step\":\"pair.awaitingApproval\",\"payload\":{}}",
+      "readAs" : "{\"payload\":{},\"step\":\"pair.awaitingApproval\",\"type\":\"handshake\",\"version\":1}"
+    },
+    {
+      "accepted" : false,
+      "error" : "unsupportedVersion(2)",
+      "json" : "{\"version\":2,\"type\":\"handshake\",\"step\":\"pair.awaitingApproval\",\"payload\":{}}"
+    },
+    {
+      "accepted" : false,
+      "error" : "malformed(\"Unknown handshake step “pair.other”.\")",
+      "json" : "{\"version\":1,\"type\":\"handshake\",\"step\":\"pair.other\",\"payload\":{}}"
+    },
+    {
+      "accepted" : true,
+      "json" : "{\"version\":1,\"type\":\"handshake\",\"step\":\"failure\",\"payload\":{\"code\":\"brandNew\",\"message\":\"m\"}}",
+      "readAs" : "{\"payload\":{\"code\":\"unknown\",\"message\":\"m\"},\"step\":\"failure\",\"type\":\"handshake\",\"version\":1}"
+    },
+    {
+      "accepted" : false,
+      "error" : "malformed(\"Invalid JSON.\")",
+      "json" : "{\"version\":1,\"type\":\"handshake\",\"step\":\"pair.complete\",\"payload\":{\"confirmation\":\"not base64!\"}}"
+    }
+  ],
+  "authentication" : {
+    "computerNonce" : "fabfadea66794dab1d1203fb691d476f177289766404e67f86ee6948bf844a8d",
+    "computerPrivateKey" : "2c9e6e71943e9f8ac1249fefbdcf2f4eaa416b1777172f456328089882b2a648",
+    "computerProof" : "c2aff63a9959bad97c48eb7e02d4e08b847fb940df7c3460ebfe6496e76ca302",
+    "computerPublicKey" : "3e0debb1cf30091452c579f2dab494467a667584a6a9bbcd8d637bf2e3b4f91a",
+    "computerToPhoneKey" : "d77807b51031b9a5280ef46e1180bb8c1721412b5a155dc2a9e505521c2ba839",
+    "credential" : "f1979781b4ae781545e5eaf458e197c56774f8439f34dd2e661cc5014b52f14c",
+    "deviceID" : "7B1F6C1E-6B0B-4B57-9C1C-0E2F6B7A1D11",
+    "macID" : "2D0C8A44-9E55-4D5B-8F0A-5C1B7E3F9A22",
+    "messages" : {
+      "auth.challenge" : "{\"payload\":{\"macID\":\"2D0C8A44-9E55-4D5B-8F0A-5C1B7E3F9A22\",\"macName\":\"Test Computer\",\"nonce\":\"+r+t6mZ5TasdEgP7aR1HbxdyiXZkBOZ\\/hu5pSL+ESo0=\",\"proof\":\"wq\\/2OplZutl8SOt+AtTgi4R\\/uUDffDRg6\\/5kludsowI=\",\"publicKey\":\"Pg3rsc8wCRRSxXny2rSURnpmdYSmqbvNjWN78uO0+Ro=\"},\"step\":\"auth.challenge\",\"type\":\"handshake\",\"version\":1}",
+      "auth.hello" : "{\"payload\":{\"deviceID\":\"7B1F6C1E-6B0B-4B57-9C1C-0E2F6B7A1D11\",\"nonce\":\"\\/ldMI4LIwHHGDCPa7VnVjaxR7WBv63XZg1S1o8QbfhA=\",\"publicKey\":\"rtfsJLwk5s5KrfvvtxIqjuCo9fHMuTnOl5Zc6sRU5Rk=\"},\"step\":\"auth.hello\",\"type\":\"handshake\",\"version\":1}",
+      "auth.response" : "{\"payload\":{\"proof\":\"KaEkBvLKHWqrRf9xCD8eIdtZO9yaH6q0s5mScuJR6ac=\"},\"step\":\"auth.response\",\"type\":\"handshake\",\"version\":1}",
+      "failure" : "{\"payload\":{\"code\":\"pairingRejected\",\"message\":\"Pairing was declined.\"},\"step\":\"failure\",\"type\":\"handshake\",\"version\":1}"
+    },
+    "phoneNonce" : "fe574c2382c8c071c60c23daed59d58dac51ed606feb75d98354b5a3c41b7e10",
+    "phonePrivateKey" : "2900df7c64c24a810292d63962fa407c5ca46e9a8583e281e793f8fdd9e8791d",
+    "phoneProof" : "29a12406f2ca1d6aab45ff71083f1e21db593bdc9a1faab4b3999272e251e9a7",
+    "phonePublicKey" : "aed7ec24bc24e6ce4aadfbefb7122a8ee0a8f5f1ccb939ce97965ceac454e519",
+    "phoneToComputerKey" : "17a9f24d857c82346474ecc3edce1062ce77bb2cb713edb4252b8a061dfda139",
+    "proofKey" : "8046e4a4487dcf575a556c88a35b24d238a0199506883efe8462303aceb7910d",
+    "sharedSecret" : "f6bf1350cf17796aa612387dad0d056a5847bcd11fbdbd5d48fb7cf7d3420627",
+    "transcriptHash" : "c0e012c5e6f2e276a4f1c9a3ed06ec7a7722d3044276888df51a6f3f3a73a265"
+  },
+  "commands" : [
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"navigation\",\"id\":\"c0\",\"type\":\"command\",\"value\":\"up\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"navigation\",\"id\":\"c1\",\"type\":\"command\",\"value\":\"down\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"navigation\",\"id\":\"c2\",\"type\":\"command\",\"value\":\"left\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"navigation\",\"id\":\"c3\",\"type\":\"command\",\"value\":\"right\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"navigation\",\"id\":\"c4\",\"type\":\"command\",\"value\":\"select\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"navigation\",\"id\":\"c5\",\"type\":\"command\",\"value\":\"back\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"navigation\",\"id\":\"c6\",\"type\":\"command\",\"value\":\"home\",\"version\":1}",
+      "needsInputAccess" : false
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"navigation\",\"id\":\"c7\",\"type\":\"command\",\"value\":\"escape\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"media.playPause\",\"id\":\"c8\",\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"media.next\",\"id\":\"c9\",\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"media.previous\",\"id\":\"c10\",\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"media.seekForward\",\"id\":\"c11\",\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"media.seekBackward\",\"id\":\"c12\",\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"volume.up\",\"id\":\"c13\",\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : false
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"volume.down\",\"id\":\"c14\",\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : false
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"volume.toggleMute\",\"id\":\"c15\",\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : false
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"volume.set\",\"id\":\"c16\",\"payload\":{\"level\":0},\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : false
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"volume.set\",\"id\":\"c17\",\"payload\":{\"level\":0.5},\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : false
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"volume.set\",\"id\":\"c18\",\"payload\":{\"level\":1},\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : false
+    },
+    {
+      "answeredOnSuccess" : false,
+      "json" : "{\"action\":\"pointer.move\",\"id\":\"c19\",\"payload\":{\"dx\":12.5,\"dy\":-3},\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"pointer.click\",\"id\":\"c20\",\"payload\":{\"button\":\"left\",\"count\":1},\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"pointer.click\",\"id\":\"c21\",\"payload\":{\"button\":\"left\",\"count\":2},\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"pointer.click\",\"id\":\"c22\",\"payload\":{\"button\":\"right\",\"count\":1},\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"pointer.button\",\"id\":\"c23\",\"payload\":{\"button\":\"left\",\"pressed\":true},\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"pointer.button\",\"id\":\"c24\",\"payload\":{\"button\":\"left\",\"pressed\":false},\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : false,
+      "json" : "{\"action\":\"pointer.scroll\",\"id\":\"c25\",\"payload\":{\"dx\":0,\"dy\":-40},\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : false,
+      "json" : "{\"action\":\"pointer.scroll\",\"id\":\"c26\",\"payload\":{\"dx\":8,\"dy\":1.25},\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.text\",\"id\":\"c27\",\"type\":\"command\",\"value\":\"Halo 👋🏽\\nSecond line\\tTab\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"app.launch\",\"id\":\"c28\",\"type\":\"command\",\"value\":\"com.apple.Safari\",\"version\":1}",
+      "needsInputAccess" : false
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"app.launch\",\"id\":\"c29\",\"type\":\"command\",\"value\":\"win-1f2e3d4c\",\"version\":1}",
+      "needsInputAccess" : false
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"system.sleep\",\"id\":\"c30\",\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : false
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"system.displaySleep\",\"id\":\"c31\",\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : false
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"status.refresh\",\"id\":\"c32\",\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : false
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"ping\",\"id\":\"c33\",\"type\":\"command\",\"version\":1}",
+      "needsInputAccess" : false
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c34\",\"type\":\"command\",\"value\":\"return\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c35\",\"type\":\"command\",\"value\":\"delete\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c36\",\"type\":\"command\",\"value\":\"forwardDelete\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c37\",\"type\":\"command\",\"value\":\"tab\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c38\",\"type\":\"command\",\"value\":\"escape\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c39\",\"type\":\"command\",\"value\":\"space\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c40\",\"type\":\"command\",\"value\":\"up\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c41\",\"type\":\"command\",\"value\":\"down\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c42\",\"type\":\"command\",\"value\":\"left\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c43\",\"type\":\"command\",\"value\":\"right\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c44\",\"type\":\"command\",\"value\":\"pageUp\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c45\",\"type\":\"command\",\"value\":\"pageDown\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c46\",\"type\":\"command\",\"value\":\"home\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c47\",\"type\":\"command\",\"value\":\"end\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c48\",\"type\":\"command\",\"value\":\"a\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c49\",\"type\":\"command\",\"value\":\"b\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c50\",\"type\":\"command\",\"value\":\"c\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c51\",\"type\":\"command\",\"value\":\"d\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c52\",\"type\":\"command\",\"value\":\"e\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c53\",\"type\":\"command\",\"value\":\"f\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c54\",\"type\":\"command\",\"value\":\"g\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c55\",\"type\":\"command\",\"value\":\"h\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c56\",\"type\":\"command\",\"value\":\"i\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c57\",\"type\":\"command\",\"value\":\"j\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c58\",\"type\":\"command\",\"value\":\"k\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c59\",\"type\":\"command\",\"value\":\"l\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c60\",\"type\":\"command\",\"value\":\"m\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c61\",\"type\":\"command\",\"value\":\"n\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c62\",\"type\":\"command\",\"value\":\"o\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c63\",\"type\":\"command\",\"value\":\"p\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c64\",\"type\":\"command\",\"value\":\"q\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c65\",\"type\":\"command\",\"value\":\"r\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c66\",\"type\":\"command\",\"value\":\"s\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c67\",\"type\":\"command\",\"value\":\"t\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c68\",\"type\":\"command\",\"value\":\"u\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c69\",\"type\":\"command\",\"value\":\"v\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c70\",\"type\":\"command\",\"value\":\"w\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c71\",\"type\":\"command\",\"value\":\"x\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c72\",\"type\":\"command\",\"value\":\"y\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c73\",\"type\":\"command\",\"value\":\"z\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c74\",\"type\":\"command\",\"value\":\"0\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c75\",\"type\":\"command\",\"value\":\"1\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c76\",\"type\":\"command\",\"value\":\"2\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c77\",\"type\":\"command\",\"value\":\"3\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c78\",\"type\":\"command\",\"value\":\"4\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c79\",\"type\":\"command\",\"value\":\"5\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c80\",\"type\":\"command\",\"value\":\"6\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c81\",\"type\":\"command\",\"value\":\"7\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c82\",\"type\":\"command\",\"value\":\"8\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c83\",\"type\":\"command\",\"value\":\"9\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c84\",\"type\":\"command\",\"value\":\"[\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c85\",\"type\":\"command\",\"value\":\"]\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c86\",\"type\":\"command\",\"value\":\",\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c87\",\"type\":\"command\",\"value\":\".\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c88\",\"type\":\"command\",\"value\":\"-\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c89\",\"type\":\"command\",\"value\":\"=\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c90\",\"payload\":{\"modifiers\":[\"command\"]},\"type\":\"command\",\"value\":\"space\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c91\",\"payload\":{\"modifiers\":[\"control\",\"command\"]},\"type\":\"command\",\"value\":\"f\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c92\",\"payload\":{\"modifiers\":[\"command\",\"shift\"]},\"type\":\"command\",\"value\":\"tab\",\"version\":1}",
+      "needsInputAccess" : true
+    },
+    {
+      "answeredOnSuccess" : true,
+      "json" : "{\"action\":\"keyboard.key\",\"id\":\"c93\",\"payload\":{\"modifiers\":[\"option\"]},\"type\":\"command\",\"value\":\"left\",\"version\":1}",
+      "needsInputAccess" : true
+    }
+  ],
+  "computerToPhoneFrames" : [
+    {
+      "counter" : 0,
+      "frame" : "0000000000000000251cb2674aff7a3de245a4a4f3f0b147e1f20fa2b6dd4cb6106d0cdd1ac4560e66e40bc7ec58ea18fc0d142980c14f51caf91cdffb3758c6a91b23167919d821e51067a34ed94410743bf07d3f5dfde0b8f472f6e95f5fe9cc0a9c68b27632d6da0984b9b4b2acfe806e33af4285386e6764cde7ba94f3dcdc75a5ecc66da6f7aea759a867e03b387c94b64748dcc0448209389e45a7ac51565a470c5f89288c89d995f16e67488db792f4774acd18",
+      "onTheWire" : "02000000b70000000000000000251cb2674aff7a3de245a4a4f3f0b147e1f20fa2b6dd4cb6106d0cdd1ac4560e66e40bc7ec58ea18fc0d142980c14f51caf91cdffb3758c6a91b23167919d821e51067a34ed94410743bf07d3f5dfde0b8f472f6e95f5fe9cc0a9c68b27632d6da0984b9b4b2acfe806e33af4285386e6764cde7ba94f3dcdc75a5ecc66da6f7aea759a867e03b387c94b64748dcc0448209389e45a7ac51565a470c5f89288c89d995f16e67488db792f4774acd18",
+      "plaintext" : "{\"event\":\"mac.status\",\"payload\":{\"canControlVolume\":false,\"inputPermissionGranted\":false,\"isMuted\":false,\"macName\":\"Test Computer\"},\"type\":\"event\",\"version\":1}"
+    },
+    {
+      "counter" : 1,
+      "frame" : "0000000000000001810485841639bc326e5f530ccee78e343ecc703c24f06c941a395988a4f00ef845023895c489391aa5e219dea9a03e48b5e564870943694246ae2acbca3e379ccbced17de92183a5",
+      "onTheWire" : "02000000500000000000000001810485841639bc326e5f530ccee78e343ecc703c24f06c941a395988a4f00ef845023895c489391aa5e219dea9a03e48b5e564870943694246ae2acbca3e379ccbced17de92183a5",
+      "plaintext" : "{\"id\":\"a1\",\"success\":true,\"type\":\"response\",\"version\":1}"
+    },
+    {
+      "counter" : 2,
+      "frame" : "00000000000000027ddc86fb1d232e75246f221c1d0380f3",
+      "onTheWire" : "020000001800000000000000027ddc86fb1d232e75246f221c1d0380f3",
+      "plaintext" : ""
+    }
+  ],
+  "messagesFromComputer" : [
+    {
+      "json" : "{\"event\":\"mac.status\",\"payload\":{\"canControlVolume\":true,\"frontmostApp\":\"Notepad\",\"frontmostBundleID\":\"win-1f2e3d4c\",\"inputPermissionGranted\":true,\"isMuted\":false,\"macName\":\"Test Computer\",\"outputDevice\":\"Speakers\",\"volume\":0.4375},\"type\":\"event\",\"version\":1}",
+      "name" : "status, all fields"
+    },
+    {
+      "json" : "{\"event\":\"mac.status\",\"payload\":{\"canControlVolume\":false,\"inputPermissionGranted\":false,\"isMuted\":false,\"macName\":\"Test Computer\"},\"type\":\"event\",\"version\":1}",
+      "name" : "status, required fields only"
+    },
+    {
+      "json" : "{\"event\":\"apps.list\",\"payload\":{\"apps\":[{\"bundleID\":\"win-1f2e3d4c\",\"icon\":\"iVBORw0KGgo=\",\"isRunning\":true,\"name\":\"Notepad\"},{\"bundleID\":\"win-aa\",\"isRunning\":false,\"name\":\"Edge\"}]},\"type\":\"event\",\"version\":1}",
+      "name" : "apps"
+    },
+    {
+      "json" : "{\"event\":\"apps.list\",\"payload\":{\"apps\":[]},\"type\":\"event\",\"version\":1}",
+      "name" : "no apps"
+    },
+    {
+      "json" : "{\"event\":\"media.nowPlaying\",\"payload\":{\"item\":{\"appName\":\"Spotify\",\"bundleID\":\"win-bb\",\"isPlaying\":true,\"subtitle\":\"Artist\",\"title\":\"Song\"}},\"type\":\"event\",\"version\":1}",
+      "name" : "now playing"
+    },
+    {
+      "json" : "{\"event\":\"media.nowPlaying\",\"payload\":{\"item\":{\"appName\":\"Edge\",\"bundleID\":\"win-aa\",\"title\":\"Video\"}},\"type\":\"event\",\"version\":1}",
+      "name" : "now playing, state unknown"
+    },
+    {
+      "json" : "{\"event\":\"media.nowPlaying\",\"payload\":{},\"type\":\"event\",\"version\":1}",
+      "name" : "nothing playing"
+    },
+    {
+      "json" : "{\"id\":\"c1\",\"success\":true,\"type\":\"response\",\"version\":1}",
+      "name" : "response, success"
+    },
+    {
+      "json" : "{\"error\":{\"code\":\"invalidMessage\",\"message\":\"Example message.\"},\"id\":\"c1\",\"success\":false,\"type\":\"response\",\"version\":1}",
+      "name" : "response, invalidMessage"
+    },
+    {
+      "json" : "{\"error\":{\"code\":\"unsupportedVersion\",\"message\":\"Example message.\"},\"id\":\"c1\",\"success\":false,\"type\":\"response\",\"version\":1}",
+      "name" : "response, unsupportedVersion"
+    },
+    {
+      "json" : "{\"error\":{\"code\":\"unknownCommand\",\"message\":\"Example message.\"},\"id\":\"c1\",\"success\":false,\"type\":\"response\",\"version\":1}",
+      "name" : "response, unknownCommand"
+    },
+    {
+      "json" : "{\"error\":{\"code\":\"invalidParameters\",\"message\":\"Example message.\"},\"id\":\"c1\",\"success\":false,\"type\":\"response\",\"version\":1}",
+      "name" : "response, invalidParameters"
+    },
+    {
+      "json" : "{\"error\":{\"code\":\"permissionRequired\",\"message\":\"Example message.\"},\"id\":\"c1\",\"success\":false,\"type\":\"response\",\"version\":1}",
+      "name" : "response, permissionRequired"
+    },
+    {
+      "json" : "{\"error\":{\"code\":\"unsupported\",\"message\":\"Example message.\"},\"id\":\"c1\",\"success\":false,\"type\":\"response\",\"version\":1}",
+      "name" : "response, unsupported"
+    },
+    {
+      "json" : "{\"error\":{\"code\":\"failed\",\"message\":\"Example message.\"},\"id\":\"c1\",\"success\":false,\"type\":\"response\",\"version\":1}",
+      "name" : "response, failed"
+    },
+    {
+      "json" : "{\"error\":{\"code\":\"rateLimited\",\"message\":\"Example message.\"},\"id\":\"c1\",\"success\":false,\"type\":\"response\",\"version\":1}",
+      "name" : "response, rateLimited"
+    },
+    {
+      "json" : "{\"error\":{\"code\":\"unauthorized\",\"message\":\"Example message.\"},\"id\":\"c1\",\"success\":false,\"type\":\"response\",\"version\":1}",
+      "name" : "response, unauthorized"
+    },
+    {
+      "json" : "{\"error\":{\"code\":\"unknown\",\"message\":\"Example message.\"},\"id\":\"c1\",\"success\":false,\"type\":\"response\",\"version\":1}",
+      "name" : "response, unknown"
+    }
+  ],
+  "namesCleaned" : [
+    {
+      "input" : "Living Room PC",
+      "output" : "Living Room PC"
+    },
+    {
+      "input" : "  spaced  ",
+      "output" : "spaced"
+    },
+    {
+      "input" : "line\nbreak\u0007",
+      "output" : "linebreak"
+    },
+    {
+      "input" : "",
+      "output" : "Mac"
+    },
+    {
+      "input" : "\n",
+      "output" : "Mac"
+    },
+    {
+      "input" : "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+      "output" : "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+    },
+    {
+      "input" : "👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦",
+      "output" : "Mac"
+    }
+  ],
+  "pairing" : [
+    {
+      "code" : "814512",
+      "commitment" : "b64b28d9609835b2f70f8816403177fdba5f4f6731a102e95b154d429a8a8e84",
+      "computerNonce" : "0d9b01a999220110d470f97fe5c02a32320e1f2586018449d82cf58451faa794",
+      "computerPrivateKey" : "2479fb790dc71118c1dda6b178c01a262bff22edeaf953dbc3b7c1a52f26e377",
+      "computerPublicKey" : "7e46ca1b3c8c80dee6c3ae34358dc60437b028a46979c223a47320d605b3e07a",
+      "confirmation" : "31de5d93ec4f50d2345e670116d00e2cda73b943d91e585b4371e76133d79135",
+      "credential" : "82bfc33d2ece9a0f166e50a442539add7bc1dde968dc7fdd295d72aed1b77d79",
+      "deviceID" : "7B1F6C1E-6B0B-4B57-9C1C-0E2F6B7A1D11",
+      "deviceName" : "Test Phone",
+      "macID" : "2D0C8A44-9E55-4D5B-8F0A-5C1B7E3F9A22",
+      "macName" : "Test Computer",
+      "messages" : {
+        "pair.awaitingApproval" : "{\"payload\":{},\"step\":\"pair.awaitingApproval\",\"type\":\"handshake\",\"version\":1}",
+        "pair.challenge" : "{\"payload\":{\"macID\":\"2D0C8A44-9E55-4D5B-8F0A-5C1B7E3F9A22\",\"macName\":\"Test Computer\",\"nonce\":\"DZsBqZkiARDUcPl\\/5cAqMjIOHyWGAYRJ2Cz1hFH6p5Q=\",\"publicKey\":\"fkbKGzyMgN7mw640NY3GBDewKKRpecIjpHMg1gWz4Ho=\"},\"step\":\"pair.challenge\",\"type\":\"handshake\",\"version\":1}",
+        "pair.complete" : "{\"payload\":{\"confirmation\":\"Md5dk+xPUNI0XmcBFtAOLNpzuUPZHlhbQ3HnYTPXkTU=\"},\"step\":\"pair.complete\",\"type\":\"handshake\",\"version\":1}",
+        "pair.request" : "{\"payload\":{\"commitment\":\"tkso2WCYNbL3D4gWQDF3\\/bpfT2cxoQLpWxVNQpqKjoQ=\",\"deviceID\":\"7B1F6C1E-6B0B-4B57-9C1C-0E2F6B7A1D11\",\"deviceName\":\"Test Phone\"},\"step\":\"pair.request\",\"type\":\"handshake\",\"version\":1}",
+        "pair.reveal" : "{\"payload\":{\"nonce\":\"FuVV85YwQcQ65I+ODbvEbz0NKgz0qYCcLygv0f2+KmI=\",\"publicKey\":\"a8eanT\\/XTJFLqkLvaozJsYpJQQYlonhO0nvfaJR65iQ=\"},\"step\":\"pair.reveal\",\"type\":\"handshake\",\"version\":1}"
+      },
+      "name" : "plain",
+      "phoneNonce" : "16e555f3963041c43ae48f8e0dbbc46f3d0d2a0cf4a9809c2f282fd1fdbe2a62",
+      "phonePrivateKey" : "2d8de7c8b024dd5dcedbe2b4de3128848dfbc9abf03d502678dec0ee6cd34a01",
+      "phonePublicKey" : "6bc79a9d3fd74c914baa42ef6a8cc9b18a49410625a2784ed27bdf68947ae624",
+      "sharedSecret" : "d2a36d3eaf1a7871740fd1db2e2839cf3e07b19c30282ef13389f6747fd6e010",
+      "transcriptHash" : "469dcc38738c7145592f99548f0fbe74e723a3e95a0e79abe70a822d93a2b181"
+    },
+    {
+      "code" : "006978",
+      "commitment" : "1066ac29dd2fcc37264f6ea146db29fc5ecf63e2dcee7203bf856ce471fb61c8",
+      "computerNonce" : "0d9b01a999220110d470f97fe5c02a32320e1f2586018449d82cf58451faa794",
+      "computerPrivateKey" : "2479fb790dc71118c1dda6b178c01a262bff22edeaf953dbc3b7c1a52f26e377",
+      "computerPublicKey" : "7e46ca1b3c8c80dee6c3ae34358dc60437b028a46979c223a47320d605b3e07a",
+      "confirmation" : "bb0b3c2956cd6bd049b7e5547516ec3f0b737998e40cabc461dca091fe94dbb0",
+      "credential" : "6682a698bbcbe582d486810396beab82f93fc035c034b81a07ee550c2ae08efb",
+      "deviceID" : "7B1F6C1E-6B0B-4B57-9C1C-0E2F6B7A1D11",
+      "deviceName" : "Ayu’s Phone 📱",
+      "macID" : "2D0C8A44-9E55-4D5B-8F0A-5C1B7E3F9A22",
+      "macName" : "Kantor – Büro",
+      "messages" : {
+        "pair.awaitingApproval" : "{\"payload\":{},\"step\":\"pair.awaitingApproval\",\"type\":\"handshake\",\"version\":1}",
+        "pair.challenge" : "{\"payload\":{\"macID\":\"2D0C8A44-9E55-4D5B-8F0A-5C1B7E3F9A22\",\"macName\":\"Kantor – Büro\",\"nonce\":\"DZsBqZkiARDUcPl\\/5cAqMjIOHyWGAYRJ2Cz1hFH6p5Q=\",\"publicKey\":\"fkbKGzyMgN7mw640NY3GBDewKKRpecIjpHMg1gWz4Ho=\"},\"step\":\"pair.challenge\",\"type\":\"handshake\",\"version\":1}",
+        "pair.complete" : "{\"payload\":{\"confirmation\":\"uws8KVbNa9BJt+VUdRbsPwtzeZjkDKvEYdygkf6U27A=\"},\"step\":\"pair.complete\",\"type\":\"handshake\",\"version\":1}",
+        "pair.request" : "{\"payload\":{\"commitment\":\"EGasKd0vzDcmT26hRtsp\\/F7PY+Lc7nIDv4Vs5HH7Ycg=\",\"deviceID\":\"7B1F6C1E-6B0B-4B57-9C1C-0E2F6B7A1D11\",\"deviceName\":\"Ayu’s Phone 📱\"},\"step\":\"pair.request\",\"type\":\"handshake\",\"version\":1}",
+        "pair.reveal" : "{\"payload\":{\"nonce\":\"YhvLNevnRziTCnDVhgPcinHayHa3MTLVABEm8u+jBBs=\",\"publicKey\":\"a8eanT\\/XTJFLqkLvaozJsYpJQQYlonhO0nvfaJR65iQ=\"},\"step\":\"pair.reveal\",\"type\":\"handshake\",\"version\":1}"
+      },
+      "name" : "code with leading zeros and non-ASCII names",
+      "phoneNonce" : "621bcb35ebe74738930a70d58603dc8a71dac876b73132d5001126f2efa3041b",
+      "phonePrivateKey" : "2d8de7c8b024dd5dcedbe2b4de3128848dfbc9abf03d502678dec0ee6cd34a01",
+      "phonePublicKey" : "6bc79a9d3fd74c914baa42ef6a8cc9b18a49410625a2784ed27bdf68947ae624",
+      "sharedSecret" : "d2a36d3eaf1a7871740fd1db2e2839cf3e07b19c30282ef13389f6747fd6e010",
+      "transcriptHash" : "e58e542e56ff0489b3e04d13c0c51f0f95f42f38551ad356e4d0f0cca22da9f8"
+    }
+  ],
+  "phoneToComputerFrames" : [
+    {
+      "counter" : 0,
+      "frame" : "00000000000000005d546169663d80eeccdfdc5e12e9c49cf2c73ef466824edcf481d9f8b1ae38f4ae3204eb4909853ec790cbad039d27cc6220a724dd23f5fe0f9a2f6f8b98bab5068e4d8f194f28e8",
+      "onTheWire" : "020000005000000000000000005d546169663d80eeccdfdc5e12e9c49cf2c73ef466824edcf481d9f8b1ae38f4ae3204eb4909853ec790cbad039d27cc6220a724dd23f5fe0f9a2f6f8b98bab5068e4d8f194f28e8",
+      "plaintext" : "{\"action\":\"ping\",\"id\":\"a1\",\"type\":\"command\",\"version\":1}"
+    },
+    {
+      "counter" : 1,
+      "frame" : "0000000000000001ac79328f21ee6103315098e4e8bb78fb88d7723d5898b8efe08e1e779fffe672ee81437280d49a649e9dca2d782733f19df15bdd8bc0fc2aa9421b75770e660d3b3570abbfe48e8fbb8769277b626a2198f86cf1551f3b5743ce06c8ca8bc025c085eb67b3611c5d5a",
+      "onTheWire" : "02000000710000000000000001ac79328f21ee6103315098e4e8bb78fb88d7723d5898b8efe08e1e779fffe672ee81437280d49a649e9dca2d782733f19df15bdd8bc0fc2aa9421b75770e660d3b3570abbfe48e8fbb8769277b626a2198f86cf1551f3b5743ce06c8ca8bc025c085eb67b3611c5d5a",
+      "plaintext" : "{\"action\":\"keyboard.text\",\"id\":\"a2\",\"type\":\"command\",\"value\":\"Halo 👋🏽\",\"version\":1}"
+    },
+    {
+      "counter" : 2,
+      "frame" : "0000000000000002afb8f3f0553beb8b5dd3530c956d24a0",
+      "onTheWire" : "02000000180000000000000002afb8f3f0553beb8b5dd3530c956d24a0",
+      "plaintext" : ""
+    }
+  ],
+  "plainFrameOnTheWire" : {
+    "json" : "{\"payload\":{},\"step\":\"pair.awaitingApproval\",\"type\":\"handshake\",\"version\":1}",
+    "onTheWire" : "010000004c7b227061796c6f6164223a7b7d2c2273746570223a22706169722e6177616974696e67417070726f76616c222c2274797065223a2268616e647368616b65222c2276657273696f6e223a317d"
+  },
+  "protocolVersion" : 1
+}
