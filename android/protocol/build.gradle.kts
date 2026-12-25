@@ -40,3 +40,13 @@ tasks.test {
     inputs.file(vectors).withPathSensitivity(PathSensitivity.NONE)
     systemProperty("macremote.vectors", vectors.path)
 }
+
+// Only tools/interop-computer/run.sh needs this. It says which programs to connect to.
+tasks.register<JavaExec>("interop") {
+    description = "Runs the connection code against computers that only tell what they would do."
+    classpath = interop.runtimeClasspath
+    mainClass = "dev.restubuilds.macremote.interop.MainKt"
+    for (computer in listOf("mac", "pc")) {
+        providers.gradleProperty(computer).orNull?.let { args("$computer=$it") }
+    }
+}

@@ -20,6 +20,13 @@ android {
         versionName = "0.1.0"
     }
 
+    buildTypes {
+        debug {
+            // This .apk is for everyday use: over USB nobody gets at the stored keys, and it runs faster.
+            isDebuggable = false
+        }
+    }
+
     buildFeatures {
         compose = true
     }
