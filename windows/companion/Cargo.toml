@@ -1,0 +1,20 @@
+[package]
+name = "companion"
+description = "MacRemote for Windows: lets paired phones control this PC."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "macremote-companion"
+path = "src/main.rs"
+
+[dependencies]
+macremote-protocol = { path = "../protocol" }
+mio = { version = "1.2", default-features = false, features = ["net", "os-poll"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+socket2 = { version = "0.6", features = ["all"] }
+uuid = { version = "1", features = ["v4"] }
+zeroize = "1.9"
