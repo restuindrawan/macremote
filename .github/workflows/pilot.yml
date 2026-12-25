@@ -1,0 +1,138 @@
+name: Pilot
+
+# Tests and builds the Windows and Android pilot apps. Nothing is released or signed for a store.
+# A job runs only when the folders it needs exist on the branch.
+on:
+  pull_request:
+    paths:
+      - windows/**
+      - android/**
+      - tools/**
+      - protocol/**
+      - .github/workflows/pilot.yml
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  folders:
+    name: Find the pilot folders
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      windows: ${{ steps.find.outputs.windows }}
+      android: ${{ steps.find.outputs.android }}
+      phone: ${{ steps.find.outputs.phone }}
+      computer: ${{ steps.find.outputs.computer }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Find folders
+        id: find
+        run: |
+          for pair in windows=windows android=android phone=tools/interop-phone computer=tools/interop-computer; do
+            if [ -d "${pair#*=}" ]; then found=true; else found=false; fi
+            echo "${pair%%=*}=$found" | tee -a "$GITHUB_OUTPUT"
+          done
+
+  windows:
+    name: Windows app
+    needs: folders
+    if: needs.folders.outputs.windows == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        # Cargo reads windows/.cargo/config.toml from here. RUSTFLAGS would override it.
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Run tests
+        run: cargo test --workspace --locked
+      - name: Run clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Build
+        run: cargo build --release --locked -p companion
+      - name: Upload the .exe
+        uses: actions/upload-artifact@v7
+        with:
+          name: MacRemote-Windows-pilot
+          path: windows/target/release/macremote-companion.exe
+          if-no-files-found: error
+          retention-days: 14
+
+  android:
+    name: Android app
+    needs: folders
+    if: needs.folders.outputs.android == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: corretto
+          java-version: 21
+          cache: gradle
+      - name: Test the protocol
+        run: ./gradlew :protocol:test
+      - name: Android lint
+        run: ./gradlew :app:lintDebug
+      # A debug build: signed with a throwaway key, for trying out only.
+      - name: Build
+        run: ./gradlew :app:assembleDebug
+      - name: Upload the .apk
+        uses: actions/upload-artifact@v7
+        with:
+          name: MacRemote-Android-pilot
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  standins:
+    name: Stand-in tests
+    needs: folders
+    if: >-
+      (needs.folders.outputs.windows == 'true' && needs.folders.outputs.phone == 'true') ||
+      (needs.folders.outputs.android == 'true' && needs.folders.outputs.computer == 'true')
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Also used by the Android check, when both apps are on the branch.
+      - name: Build the pretend Windows companion
+        if: needs.folders.outputs.windows == 'true'
+        working-directory: windows
+        run: cargo build --locked -p companion --example pretend
+      - name: Stand-in iPhone against the Windows companion
+        if: needs.folders.outputs.windows == 'true' && needs.folders.outputs.phone == 'true'
+        run: swift run --package-path tools/interop-phone interop-phone windows/target/debug/examples/pretend
+
+      - uses: actions/setup-java@v6
+        if: needs.folders.outputs.android == 'true' && needs.folders.outputs.computer == 'true'
+        with:
+          distribution: corretto
+          java-version: 21
+          cache: gradle
+      - name: Android connection code against the stand-ins
+        if: needs.folders.outputs.android == 'true' && needs.folders.outputs.computer == 'true'
+        run: bash tools/interop-computer/run.sh
