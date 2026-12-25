@@ -1,0 +1,24 @@
+[package]
+name = "macremote-protocol"
+description = "MacRemote's messages, pairing, sign-in and encryption, byte for byte like the Swift package."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64 = "0.23"
+chacha20poly1305 = "0.11"
+getrandom = "0.4"
+hkdf = "0.13"
+hmac = "0.13"
+serde_json = "1"
+sha2 = "0.11"
+subtle = "2.6"
+unicode-general-category = "1.1"
+unicode-segmentation = "1.14"
+x25519-dalek = { version = "3", default-features = false, features = ["static_secrets", "zeroize"] }
+zeroize = "1.9"
+
+[dev-dependencies]
+hex = "0.4"
