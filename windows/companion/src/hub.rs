@@ -7,7 +7,12 @@ use std::{
 use macremote_protocol::{ComputerStatus, Frame, sanitized_name};
 
 use crate::{
-    computer::Computer, controls::Controls, pairing::Pairing, session::Session, store::Store, texts,
+    computer::Computer,
+    controls::Controls,
+    pairing::Pairing,
+    session::{Answer, Session},
+    store::Store,
+    texts,
 };
 
 /// How long the person has to answer the question about a new phone.
@@ -157,13 +162,12 @@ impl<C: Computer> Hub<C> {
 
     /// The person's answer to [`Effect::Ask`].
     pub fn decide(&mut self, approval: ApprovalId, approved: bool, now: Instant) {
-        let Some(id) = self.shared.pairing.answer(approval) else {
-            return;
+        let answer = if approved {
+            Answer::Pair
+        } else {
+            Answer::Decline
         };
-        self.shared.effects.push_back(Effect::Dismiss(approval));
-        if let Some(session) = self.sessions.get_mut(&id) {
-            session.decided(approved, &mut self.shared, now);
-        }
+        self.answer(approval, answer, now);
     }
 
     pub fn allow_pairing(&mut self, allowed: bool) {
@@ -196,7 +200,7 @@ impl<C: Computer> Hub<C> {
     /// Does what is due by now.
     pub fn tick(&mut self, now: Instant) {
         if let Some(approval) = self.shared.pairing.expired(now) {
-            self.decide(approval, false, now);
+            self.answer(approval, Answer::None, now);
         }
         for id in self.sessions.keys().copied().collect::<Vec<_>>() {
             if let Some(session) = self.sessions.get_mut(&id)
@@ -220,6 +224,16 @@ impl<C: Computer> Hub<C> {
         let status = self.shared.status();
         for session in self.sessions.values_mut() {
             session.update(&status, &mut self.shared);
+        }
+    }
+
+    fn answer(&mut self, approval: ApprovalId, answer: Answer, now: Instant) {
+        let Some(id) = self.shared.pairing.answer(approval) else {
+            return;
+        };
+        self.shared.effects.push_back(Effect::Dismiss(approval));
+        if let Some(session) = self.sessions.get_mut(&id) {
+            session.answered(answer, &mut self.shared, now);
         }
     }
 

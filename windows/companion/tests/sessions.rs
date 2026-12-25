@@ -175,6 +175,7 @@ impl Pc {
             can_control_volume: true,
             output_device: sound.device,
             input_allowed: true,
+            platform: None,
         }
     }
 
@@ -309,7 +310,7 @@ fn no_answer_for_two_minutes_means_no() {
 
     pc.wait(millis(1));
     assert!(pc.question.is_none());
-    pc.assert_rejected(line, FailureCode::PairingRejected, texts::PAIRING_DECLINED);
+    pc.assert_rejected(line, FailureCode::Timeout, texts::PAIRING_UNANSWERED);
 }
 
 #[test]

@@ -15,7 +15,8 @@ pub trait Computer {
     /// Two clicks within this time count as a double click.
     fn double_click_time(&self) -> Duration;
 
-    /// The name of the app that receives keys right now.
+    /// The name of the app that receives keys right now. Nothing when that is the desktop, the
+    /// taskbar or the companion itself.
     fn front_app(&self) -> Option<String>;
 
     /// The sound output in use, if there is one.

@@ -60,6 +60,9 @@ pub struct ComputerStatus {
     pub output_device: Option<String>,
     /// Whether keys and pointer commands can work.
     pub input_allowed: bool,
+    /// Such as `windows`, so phones can show the right keys. Only for sending: reading a
+    /// status leaves it out, as the released apps do.
+    pub platform: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -187,6 +190,7 @@ impl Event {
                         status.output_device.as_ref().map(|v| json!(v)),
                     ),
                     ("inputPermissionGranted", Some(json!(status.input_allowed))),
+                    ("platform", status.platform.as_ref().map(|v| json!(v))),
                 ]),
             ),
             Self::Apps(apps) => {
@@ -263,6 +267,7 @@ fn read_status(value: &Value, path: &str) -> Result<ComputerStatus, ProtocolErro
         can_control_volume: status.field("canControlVolume", json::flag)?,
         output_device: status.optional("outputDevice", json::string)?,
         input_allowed: status.field("inputPermissionGranted", json::flag)?,
+        platform: None,
     })
 }
 

@@ -58,7 +58,14 @@ impl<C: Computer> Controls<C> {
             Command::PointerButton { button, pressed } => self.hold(*button, *pressed),
             Command::Scroll { dx, dy } => self.scroll(*dx, *dy),
             Command::Text(text) => self.computer.send(&keys::typing(text)),
-            Command::Key { key, modifiers } => self.press(&keys::shortcut(*key, modifiers)),
+            Command::Key { key, modifiers } => {
+                let keys = keys::shortcut(*key, modifiers);
+                // On the desktop these ask whether to shut down, and Enter would say yes.
+                if keys == keys::QUIT_APP && self.computer.front_app().is_none() {
+                    return Err(ErrorInfo::new(ErrorCode::Failed, texts::NO_APP_TO_QUIT));
+                }
+                self.press(&keys)
+            }
             Command::LaunchApp(_) => Err(unsupported(texts::NO_APPS)),
             Command::System(SystemAction::Sleep) => Err(unsupported(texts::NO_SLEEP)),
             Command::System(SystemAction::DisplaySleep) => {
@@ -90,6 +97,7 @@ impl<C: Computer> Controls<C> {
             can_control_volume: sound.as_ref().is_some_and(|sound| sound.is_adjustable),
             output_device: sound.and_then(|sound| sound.device),
             input_allowed: true,
+            platform: Some("windows".into()),
         }
     }
 
@@ -219,7 +227,7 @@ fn moved(from: Point, dx: f64, dy: f64, screens: &[Screen]) -> Point {
 
 #[cfg(test)]
 mod tests {
-    use macremote_protocol::{Key, MediaAction, MouseButton::*, NavigationAction};
+    use macremote_protocol::{Key, KeyModifier, MediaAction, MouseButton::*, NavigationAction};
 
     use super::*;
     use crate::{
@@ -275,6 +283,25 @@ mod tests {
                 sent(keys::press(&[VirtualKey::A])),
             ]
         );
+    }
+
+    #[test]
+    fn an_app_quits_only_when_one_is_in_front() {
+        let (mut controls, record) = controls();
+        let quit = Command::Key {
+            key: Key::Q,
+            modifiers: vec![KeyModifier::Command],
+        };
+        controls.run(&quit, Instant::now()).unwrap();
+        assert_eq!(record.take(), [sent(keys::press(&keys::QUIT_APP))]);
+
+        controls.computer.front_app = None;
+        let error = controls.run(&quit, Instant::now()).unwrap_err();
+        assert_eq!(
+            error,
+            ErrorInfo::new(ErrorCode::Failed, texts::NO_APP_TO_QUIT)
+        );
+        assert_eq!(record.take(), []);
     }
 
     #[test]
@@ -476,6 +503,7 @@ mod tests {
         assert_eq!(record.take(), []);
 
         let status = controls.status("PC");
+        assert_eq!(status.platform.as_deref(), Some("windows"));
         assert_eq!(status.volume, None);
         assert!(!status.can_control_volume);
     }

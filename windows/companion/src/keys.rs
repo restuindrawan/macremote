@@ -71,6 +71,9 @@ impl VirtualKey {
     }
 }
 
+/// Closes the window in front, which quits most apps.
+pub const QUIT_APP: [VirtualKey; 2] = [V::Alt, V::F4];
+
 /// Presses the keys in this order and releases them the other way round.
 pub fn press(keys: &[VirtualKey]) -> Vec<Input> {
     let down = keys.iter().map(|&key| Input::Key { key, down: true });
@@ -113,8 +116,8 @@ pub fn navigation(action: NavigationAction) -> &'static [VirtualKey] {
         NavigationAction::Escape => &[V::Escape],
         // Back in browsers, Explorer and most apps.
         NavigationAction::Back => &[V::Alt, V::Left],
-        // Task View, the counterpart of Mission Control.
-        NavigationAction::Home => &[V::Windows, V::Tab],
+        // Opens Start, and closes it when pressed again.
+        NavigationAction::Home => &[V::Windows],
     }
 }
 
@@ -139,7 +142,7 @@ pub fn shortcut(key: Key, modifiers: &[KeyModifier]) -> Vec<VirtualKey> {
     match key {
         Key::Space if only(&[Command]) => return vec![V::Windows, V::S],
         Key::Tab if only(&[Command]) => return vec![V::Alt, V::Tab],
-        Key::Q if only(&[Command]) => return vec![V::Alt, V::F4],
+        Key::Q if only(&[Command]) => return QUIT_APP.to_vec(),
         Key::F if only(&[Command, Control]) => return vec![V::F11],
         _ => {}
     }
@@ -264,6 +267,23 @@ mod tests {
         ];
         for (key, modifiers, expected) in cases {
             assert_eq!(shortcut(key, modifiers), expected, "{modifiers:?} {key:?}");
+        }
+    }
+
+    #[test]
+    fn the_remote_presses_what_its_buttons_say() {
+        use NavigationAction as N;
+        for (action, keys) in [
+            (N::Up, &[V::Up][..]),
+            (N::Down, &[V::Down]),
+            (N::Left, &[V::Left]),
+            (N::Right, &[V::Right]),
+            (N::Select, &[V::Enter]),
+            (N::Escape, &[V::Escape]),
+            (N::Back, &[V::Alt, V::Left]),
+            (N::Home, &[V::Windows]),
+        ] {
+            assert_eq!(navigation(action), keys, "{action:?}");
         }
     }
 

@@ -31,6 +31,15 @@ const SETTLE_TIME: Duration = Duration::from_millis(120);
 /// `Break` closes the connection.
 type Flow = ControlFlow<()>;
 
+/// What the person said about a new phone.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Answer {
+    Pair,
+    Decline,
+    /// Nothing in time.
+    None,
+}
+
 /// One connection: pairs a phone or signs it in, then runs its commands.
 pub(crate) struct Session {
     id: SessionId,
@@ -116,15 +125,18 @@ impl Session {
         Flow::Continue(())
     }
 
-    /// The person's answer about this phone. No answer in time counts as no.
-    pub fn decided<C: Computer>(&mut self, approved: bool, shared: &mut Shared<C>, now: Instant) {
+    /// The person's answer about this phone.
+    pub fn answered<C: Computer>(&mut self, answer: Answer, shared: &mut Shared<C>, now: Instant) {
         let Step::AwaitingApproval(result) = &self.step else {
             return;
         };
-        if !approved {
-            let failure =
-                HandshakeFailure::new(FailureCode::PairingRejected, texts::PAIRING_DECLINED);
-            self.reject(failure, shared, now);
+        let refusal = match answer {
+            Answer::Pair => None,
+            Answer::Decline => Some((FailureCode::PairingRejected, texts::PAIRING_DECLINED)),
+            Answer::None => Some((FailureCode::Timeout, texts::PAIRING_UNANSWERED)),
+        };
+        if let Some((code, message)) = refusal {
+            self.reject(HandshakeFailure::new(code, message), shared, now);
             return;
         }
         shared.store.add(Phone {

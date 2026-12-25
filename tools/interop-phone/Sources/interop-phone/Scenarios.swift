@@ -78,7 +78,7 @@ struct Scenarios {
         _ = try await Phone().askToPair(on: line)
         _ = try await pc.next("pair ")
         try expect(try await pc.next("pair "), "over")
-        try await expectFailure(.pairingRejected, on: line)
+        try await expectFailure(.timeout, on: line)
         try pc.quit()
     }
 
