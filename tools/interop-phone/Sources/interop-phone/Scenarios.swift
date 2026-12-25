@@ -176,7 +176,7 @@ struct Scenarios {
         (.navigation(.right), "input +Right -Right"),
         (.navigation(.select), "input +Enter -Enter"),
         (.navigation(.back), "input +Alt +Left -Left -Alt"),
-        (.navigation(.home), "input +Windows +Tab -Tab -Windows"),
+        (.navigation(.home), "input +Windows -Windows"),
         (.navigation(.escape), "input +Escape -Escape"),
         (.media(.playPause), "input +PlayPause -PlayPause"),
         (.media(.next), "input +NextTrack -NextTrack"),
